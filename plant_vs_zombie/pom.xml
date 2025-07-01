@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>org.example.plant_vs_zombie/org.example.plant_vs_zombie.HelloApplication
+                            <mainClass>org.example.plant_vs_zombie/main
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
