@@ -1,4 +1,40 @@
 package Model.Plant.Defensive;
 
-public class WallNut {
+import Controller.Other.ImageController;
+import Model.Plant.Plant;
+import javafx.scene.image.Image;
+
+public class WallNut extends Plant {
+
+    private final Image crackedImage;
+    private final Image brokenImage;
+    private final double crackedHealth;
+    private final double brokenHealth;
+
+    public WallNut() {
+        super(true, 50,
+                ImageController.getImage("/plant/wall-nut/walnut_full_life.gif"),
+                4000);
+
+        this.crackedImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked1.gif");
+        this.brokenImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked2.gif");
+        this.crackedHealth = 0.66;
+        this.brokenHealth = 0.33;
+    }
+
+    public Image getCrackedImage() {
+        return crackedImage;
+    }
+
+    public Image getBrokenImage() {
+        return brokenImage;
+    }
+
+    public double getCrackedHealth() {
+        return crackedHealth;
+    }
+
+    public double getBrokenHealth() {
+        return brokenHealth;
+    }
 }

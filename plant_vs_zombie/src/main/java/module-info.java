@@ -1,6 +1,9 @@
 module org.example.plant_vs_zombie {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
+    requires javafx.media;
+    requires java.sql;
 
     opens Main to javafx.fxml;
     opens View.Menu to javafx.fxml;

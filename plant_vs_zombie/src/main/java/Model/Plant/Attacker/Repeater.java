@@ -1,4 +1,24 @@
 package Model.Plant.Attacker;
 
-public class Repeater {
+import Controller.Other.ImageController;
+import Model.Plant.Plant;
+import javafx.scene.image.Image;
+
+public class Repeater extends Attacker {
+
+    private final double secondaryShotDelay;
+
+    public Repeater() {
+        super(true, 200, 300,
+                ImageController.getImage("/plant/repeater/repeater.gif"),
+                ImageController.getImage("/bullet/Pea/pea.png"),
+                ImageController.getImage("/bullet/Pea/PeaNormalExplode.png"),
+                20, 1.4, 9, 2.8);
+
+        secondaryShotDelay = 0.1;
+    }
+
+    public double getSecondaryShotDelay() {
+        return secondaryShotDelay;
+    }
 }
