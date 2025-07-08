@@ -1,11 +1,21 @@
-package Model.Card;
+package Model.Map.Card;
 
 import Controller.Other.ImageController;
 import Model.Plant.*;
+import Model.Plant.Attacker.Peashooter;
 
-public class PeaShooterCard extends Card {
+public class PeaShooterCard extends PlantCard {
 
-    public PeaShooterCard() {
+    private static PeaShooterCard instance;
+
+    public static PeaShooterCard getPeaShooterCard() {
+        if (instance == null) {
+            instance = new PeaShooterCard();
+        }
+        return instance;
+    }
+
+    private PeaShooterCard() {
         super(ImageController.getImage("/map/card/normal/peashooter.png"),
                 ImageController.getImage("/map/card/selected/peashooter.png"),
                 ImageController.getImage("/map/card/waiting/peashooter2.png"),
@@ -14,8 +24,8 @@ public class PeaShooterCard extends Card {
     }
 
     @Override
-    public Plant getPlant() {
-        return new Peashooter();
+    public Plant getPlant(double posX, int row) {
+        return new Peashooter(posX, row);
     }
 
     @Override

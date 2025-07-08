@@ -10,10 +10,10 @@ public class IceShroom extends Plant {
     private final Image frozenImage;
     private final Image sleepImage;
 
-    public IceShroom() {
+    public IceShroom(double posX, int row) {
         super(false,75,
                 ImageController.getImage("/plant/ice-shroom/IceShroom.gif"),
-                1000);
+                1000,posX, row);
 
         explosionRadius = 20;
         frozenImage = ImageController.getImage("/plant/ice-shroom/Snow.gif");
@@ -26,5 +26,9 @@ public class IceShroom extends Plant {
 
     public Image getFrozenImage() {
         return frozenImage;
+    }
+
+    public Image getSleepImage() {
+        return sleepImage;
     }
 }

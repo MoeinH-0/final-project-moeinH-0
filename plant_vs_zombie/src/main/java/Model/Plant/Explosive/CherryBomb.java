@@ -7,10 +7,10 @@ public class CherryBomb extends Plant {
 
     private final double explosionRadius;
 
-    public CherryBomb() {
+    public CherryBomb(double posX, int row) {
         super(true, 150,
                 ImageController.getImage("/plant/cherry bomb/newCherryBomb.gif"),
-                1000);
+                1000,posX, row);
 
         explosionRadius = 1;
     }

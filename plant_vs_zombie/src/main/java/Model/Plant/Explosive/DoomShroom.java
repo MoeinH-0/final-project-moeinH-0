@@ -15,10 +15,10 @@ public class DoomShroom extends Plant {
 
 
 
-    public DoomShroom() {
+    public DoomShroom(double posX, int row) {
         super(false, 125,
                 ImageController.getImage("/plant/doom-shroom/DoomShroom.gif"),
-                1000);
+                1000, posX, row);
 
         craterRecoveryTime = 180;
         doomExplosionWidth = 7;

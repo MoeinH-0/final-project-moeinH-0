@@ -1,6 +1,6 @@
 package Model.Account;
 
-import Model.Card.Card;
+import Model.Map.Card.PlantCard;
 
 import java.util.ArrayList;
 
@@ -8,7 +8,7 @@ public class Player extends Account {
 
     private int chapter;
     private int level;
-    private final ArrayList<Card> ownedCards;
+    private final ArrayList<PlantCard> ownedPlantCards;
 
     public Player(String username, String password, String email,
                   int ID, int chapter, int level) {
@@ -16,7 +16,7 @@ public class Player extends Account {
 
         this.chapter = chapter;
         this.level = level;
-        this.ownedCards = new ArrayList<>();
+        this.ownedPlantCards = new ArrayList<>();
     }
 
     public Player(String username, String password,
@@ -40,7 +40,7 @@ public class Player extends Account {
         this.level = level;
     }
 
-    public ArrayList<Card> getOwnedCards() {
-        return ownedCards;
+    public ArrayList<PlantCard> getOwnedCards() {
+        return ownedPlantCards;
     }
 }

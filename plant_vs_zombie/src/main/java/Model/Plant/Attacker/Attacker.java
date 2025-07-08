@@ -17,9 +17,9 @@ public abstract class Attacker extends Plant {
 
     public Attacker(boolean isUsableInDay, int sunCost,int health,
                     Image plantImage, Image peaImage,Image peaExplosionImage, int damage,
-                    double fireRate, double range, double peaSpeed) {
+                    double fireRate, double range, double peaSpeed,double posX, int row) {
 
-        super(isUsableInDay, sunCost, plantImage,health);
+        super(isUsableInDay, sunCost, plantImage,health, posX, row);
 
         this.peaImage = peaImage;
         this.peaExplosionImage = peaExplosionImage;

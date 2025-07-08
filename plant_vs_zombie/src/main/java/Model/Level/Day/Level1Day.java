@@ -3,9 +3,9 @@ package Model.Level.Day;
 import Model.Level.Level;
 import javafx.scene.image.ImageView;
 
-public class Level1 extends Level {
+public class Level1Day extends Level {
 
-    Level1() {
+    Level1Day() {
         super(1, 1);
     }
 

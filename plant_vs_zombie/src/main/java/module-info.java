@@ -4,6 +4,7 @@ module org.example.plant_vs_zombie {
     requires java.desktop;
     requires javafx.media;
     requires java.sql;
+    requires java.smartcardio;
 
     opens Main to javafx.fxml;
     opens View.Menu to javafx.fxml;

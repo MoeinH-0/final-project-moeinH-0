@@ -4,8 +4,6 @@ package Model.Zombie;
 import Controller.Other.ImageController;
 import javafx.scene.image.Image;
 
-import java.awt.*;
-
 public class ScreenDoorZombie extends NormalZombie {
 
     private final Image screenDoorZombieImage;
@@ -32,7 +30,7 @@ public class ScreenDoorZombie extends NormalZombie {
     }
 
     @Override
-    public void attack(Zombie zombie) {
+    public void attack() {
     }
 
     public Image getScreenDoorZombieImage() {

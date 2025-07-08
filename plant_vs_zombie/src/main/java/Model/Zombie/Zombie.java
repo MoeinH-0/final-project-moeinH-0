@@ -17,9 +17,9 @@ public abstract class Zombie {
         this.row = row;
     }
 
-    abstract public void attack(Zombie zombie);
+    abstract public void attack();
 
-    public int getHealth() {
+    public synchronized int getHealth() {
         return health;
     }
 
@@ -47,7 +47,7 @@ public abstract class Zombie {
         this.xPosition = xPosition;
     }
 
-    public void setHealth(int health) {
+    public synchronized void setHealth(int health) {
         this.health = health;
     }
 

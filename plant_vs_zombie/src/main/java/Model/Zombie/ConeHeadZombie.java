@@ -1,7 +1,5 @@
 package Model.Zombie;
 
-import java.awt.*;
-
 import Controller.Other.ImageController;
 import javafx.scene.image.Image;
 
@@ -25,7 +23,7 @@ public class ConeHeadZombie extends NormalZombie{
     }
 
     @Override
-    public void attack(Zombie zombie) {
+    public void attack() {
 
     }
 

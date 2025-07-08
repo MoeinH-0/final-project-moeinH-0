@@ -44,7 +44,7 @@ public class NormalZombie extends Zombie {
     }
 
     @Override
-    public void attack(Zombie zombie) {
+    public void attack() {
 
     }
 

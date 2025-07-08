@@ -8,12 +8,12 @@ public class Repeater extends Attacker {
 
     private final double secondaryShotDelay;
 
-    public Repeater() {
+    public Repeater(double posX, int row) {
         super(true, 200, 300,
                 ImageController.getImage("/plant/repeater/repeater.gif"),
                 ImageController.getImage("/bullet/Pea/pea.png"),
                 ImageController.getImage("/bullet/Pea/PeaNormalExplode.png"),
-                20, 1.4, 9, 2.8);
+                20, 1.4, 9, 2.8, posX, row);
 
         secondaryShotDelay = 0.1;
     }

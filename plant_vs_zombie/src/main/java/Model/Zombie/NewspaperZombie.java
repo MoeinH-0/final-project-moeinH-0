@@ -52,7 +52,7 @@ public class NewspaperZombie extends Zombie {
     }
 
     @Override
-    public void attack(Zombie zombie) {
+    public void attack() {
 
     }
 

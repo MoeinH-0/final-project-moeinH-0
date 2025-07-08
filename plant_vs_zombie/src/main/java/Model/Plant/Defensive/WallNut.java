@@ -11,10 +11,10 @@ public class WallNut extends Plant {
     private final double crackedHealth;
     private final double brokenHealth;
 
-    public WallNut() {
+    public WallNut(double posX, int row) {
         super(true, 50,
                 ImageController.getImage("/plant/wall-nut/walnut_full_life.gif"),
-                4000);
+                4000, posX, row);
 
         this.crackedImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked1.gif");
         this.brokenImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked2.gif");

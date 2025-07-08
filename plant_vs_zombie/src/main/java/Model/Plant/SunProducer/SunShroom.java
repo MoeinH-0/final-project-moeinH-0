@@ -11,10 +11,10 @@ public class SunShroom extends SunProducer{
     private final Image growImage;
     private final Image sleepImage;
 
-    public SunShroom() {
+    public SunShroom(double posX, int row) {
         super(false, 25,
                 ImageController.getImage("/plant/sun-shroom/SunShroom.gif"),
-                300, 24, 15);
+                300, 24, 15, posX, row);
 
         firstSunGenerateTime = 15;
         sunAmountAfterGrow = 25;

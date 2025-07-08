@@ -13,9 +13,9 @@ public abstract class SunProducer extends Plant {
 
 
     public SunProducer(boolean isUsableInDay, int sunCost, Image palntImage,
-                       int health, int sunGenerateTime, int sunGenerateAmount) {
+                       int health, int sunGenerateTime, int sunGenerateAmount,double posX, int row) {
 
-        super(isUsableInDay, sunCost, palntImage, health);
+        super(isUsableInDay, sunCost, palntImage, health, posX, row);
 
         this.sunGenerateTime = sunGenerateTime;
         this.sunGenerateAmount = sunGenerateAmount;

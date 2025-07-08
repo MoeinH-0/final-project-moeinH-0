@@ -10,12 +10,12 @@ public class ScaredyShroom extends Attacker{
     private final Image sleepImage;
 
 
-    public ScaredyShroom() {
+    public ScaredyShroom(double posX, int row) {
         super(false, 25, 300,
                 ImageController.getImage("/plant/scaredy-shroom/ScaredyShroom.gif"),
                 ImageController.getImage("/bullet/Shroom/PuffShroom.png"),
                 ImageController.getImage("/bullet/Shroom/BulletMushRoomExplode.gif"),
-                20, 1.5, 6,2.8);
+                20, 1.5, 6,2.8, posX, row);
 
         this.cryingImage = ImageController.getImage("/plant/scaredy-shroom/ScaredyShroomCry.gif");
         this.cryingRange = 1;

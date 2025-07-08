@@ -1,5 +1,6 @@
 package Model.Level;
 
+import Model.Map.Card.PlantCard;
 import Model.Zombie.FinalWaveZombie;
 import Model.Zombie.Zombie;
 import javafx.scene.image.ImageView;
@@ -17,8 +18,10 @@ public abstract class Level {
     protected final ArrayList<FinalWaveZombie> finalWaveZombies;
     protected final ArrayList<Zombie> zombies;
     protected final ArrayList<Double> zombieSpawnTimes;
+    protected final ArrayList<PlantCard> openedPlantCards;
 
-    protected Level(int chapterNumber, int levelNumber, double finalWaveSpawnTime) {
+    protected Level(int chapterNumber, int levelNumber,
+                    double finalWaveSpawnTime, ArrayList<PlantCard> openedPlantCards) {
         this.chapterNumber = chapterNumber;
         this.levelNumber = levelNumber;
         this.finalWaveSpawnTime = finalWaveSpawnTime;
@@ -26,6 +29,7 @@ public abstract class Level {
         this.finalWaveZombies = new ArrayList<>();
         this.zombies = new ArrayList<>();
         this.zombieSpawnTimes = new ArrayList<>();
+        this.openedPlantCards = openedPlantCards;
         initMapInfo();
         initMapImageView();
         initFinalWaveZombies();
@@ -44,10 +48,12 @@ public abstract class Level {
     protected abstract void initZombiesWithSpawnTimes();
 
     public String[][] getMapInfo() {
+        initMapInfo();
         return mapInfo;
     }
 
     public ImageView[][] getMapImageView() {
+        initMapImageView();
         return mapImageView;
     }
 
@@ -60,10 +66,28 @@ public abstract class Level {
     }
 
     public ArrayList<Zombie> getZombies() {
+        initZombiesWithSpawnTimes();
         return zombies;
     }
 
     public ArrayList<Double> getZombieSpawnTimes() {
         return zombieSpawnTimes;
+    }
+
+    public double getFinalWaveSpawnTime() {
+        return finalWaveSpawnTime;
+    }
+
+    public ArrayList<Double> getWaveSpawnTimes() {
+        return waveSpawnTimes;
+    }
+
+    public ArrayList<FinalWaveZombie> getFinalWaveZombies() {
+        initFinalWaveZombies();
+        return finalWaveZombies;
+    }
+
+    public ArrayList<PlantCard> getOpenedPlantCards() {
+        return openedPlantCards;
     }
 }
