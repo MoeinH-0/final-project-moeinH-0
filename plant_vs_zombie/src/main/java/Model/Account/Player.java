@@ -8,10 +8,11 @@ public class Player extends Account {
 
     private int chapter;
     private int level;
+    private int loss;
     private final ArrayList<PlantCard> ownedPlantCards;
 
     public Player(String username, String password, String email,
-                  int ID, int chapter, int level) {
+                  int ID, int chapter, int level,int loss) {
         super(username, password, email, ID);
 
         this.chapter = chapter;
@@ -21,7 +22,7 @@ public class Player extends Account {
 
     public Player(String username, String password,
                   String email, int ID) {
-        this(username, password, email, ID, 1, 1);
+        this(username, password, email, ID, 1, 1,0);
     }
 
     public int getChapter() {
@@ -38,6 +39,14 @@ public class Player extends Account {
 
     public void setLevel(int level) {
         this.level = level;
+    }
+
+    public int getLoss() {
+        return loss;
+    }
+
+    public void setLoss(int loss) {
+        this.loss = loss;
     }
 
     public ArrayList<PlantCard> getOwnedCards() {

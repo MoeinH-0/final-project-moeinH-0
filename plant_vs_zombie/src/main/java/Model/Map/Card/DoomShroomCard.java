@@ -1,4 +1,4 @@
-package Model.Map.row;
+package Model.Map.Card;
 
 import Controller.Other.ImageController;
 import Model.Map.Card.PlantCard;

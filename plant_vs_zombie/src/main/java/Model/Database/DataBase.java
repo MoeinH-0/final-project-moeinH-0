@@ -1,8 +1,12 @@
 package Model.Database;
 
+import Controller.Account.PlayerController;
+import Model.Account.Player;
 import Model.Level.Day.Level1Day;
 import Model.Level.Level;
+import Model.Map.Card.*;
 import Model.Plant.Plant;
+import Model.Plant.SunProducer.Sunflower;
 import Model.Zombie.Zombie;
 import Model.Level.*;
 
@@ -13,17 +17,29 @@ import java.util.ArrayList;
 
 public class DataBase {
 
+    private static DataBase instance;
+
     private ArrayList<Zombie> currentZombies;
     private ArrayList<Plant> currentPlants;
     private final Connection connection;
     private final ArrayList<ArrayList<Level>> levels;
+    private final ArrayList<PlantCard> allPlantCards;
+    private Player currentPlayer;
 
-    public DataBase() throws SQLException {
+    private DataBase() throws SQLException {
         connection = DriverManager.getConnection
                 ("jdbc:mysql://localhost/plantvszombie", "root", "123");
 
         levels = new ArrayList<>();
+        allPlantCards = new ArrayList<>();
         initLevels();
+        initAllPlantCards();
+    }
+
+    public static DataBase getDataBase() throws SQLException {
+        if (instance == null)
+            instance = new DataBase();
+        return instance;
     }
 
 
@@ -55,6 +71,21 @@ public class DataBase {
         levels.add(RoofLevels);
     }
 
+    public void initAllPlantCards() {
+        allPlantCards.add(PeaShooterCard.getPeaShooterCard());
+        allPlantCards.add(SunflowerCard.getSunflowerCard());
+        allPlantCards.add(CherryBombCard.getCherryBombCard());
+        allPlantCards.add(WallNutCard.getWallNutCard());
+        allPlantCards.add(SnowPeaCard.getSnowPeaCard());
+        allPlantCards.add(RepeaterCard.getInstance());
+        allPlantCards.add(PuffShroomCard.getPuffShroomCard());
+        allPlantCards.add(SunShroomCard.getSunShroomCard());
+        allPlantCards.add(FumeShroomCard.getFumeShroomCard());
+        allPlantCards.add(ScaredyShroomCard.getScaredyShroomCard());
+        allPlantCards.add(IceShroomCard.getIceShroomCard());
+        allPlantCards.add(DoomShroomCard.getDoomShroomCard());
+    }
+
     public Connection getConnection() {
         return connection;
     }
@@ -77,5 +108,17 @@ public class DataBase {
 
     public void setCurrentPlants(ArrayList<Plant> currentPlants) {
         this.currentPlants = currentPlants;
+    }
+
+    public Player getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    public void setCurrentPlayer(Player currentPlayer) {
+        this.currentPlayer = currentPlayer;
+    }
+
+    public ArrayList<PlantCard> getAllPlantCards() {
+        return allPlantCards;
     }
 }
