@@ -1,6 +1,7 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
+import Controller.Plant.Attacker.ScaredyShroomController;
 import Model.Plant.Attacker.ScaredyShroom;
 import Model.Plant.Plant;
 
@@ -29,7 +30,7 @@ public class ScaredyShroomCard extends PlantCard {
     }
 
     @Override
-    public void addPlant(Plant plant) {
-
+    public void loadPlant(Plant plant) {
+        ScaredyShroomController.getScaredyShroomController().addScaredyShroom((ScaredyShroom) plant);
     }
 }

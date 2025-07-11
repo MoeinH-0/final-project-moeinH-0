@@ -1,6 +1,7 @@
 package Model.Zombie;
 
 import Controller.Other.ImageController;
+import Controller.Zombie.FlagZombieController;
 import javafx.scene.image.Image;
 
 public class FlagZombie extends NormalZombie{
@@ -10,9 +11,9 @@ public class FlagZombie extends NormalZombie{
     private final Image flagZombieLostHeadImage;
     private final Image flagZombieLostHeadAttackImage;
 
-    public FlagZombie(int row) {
+    public FlagZombie(int row, double spawnTime) {
 
-        super(row);
+        super(row, spawnTime);
 
         flagZombieImage =
                 ImageController.getImage("/zombie/Flag Zombie/FlagZombie.gif");
@@ -28,8 +29,8 @@ public class FlagZombie extends NormalZombie{
     }
 
     @Override
-    public void attack() {
-
+    public void loadZombie() {
+        FlagZombieController.getFlagZombieController().addFlagZombie(this);
     }
 
     public Image getFlagZombieImage() {

@@ -1,6 +1,7 @@
 package Model.Zombie;
 
 import Controller.Other.ImageController;
+import Controller.Zombie.NormalZombieController;
 import javafx.scene.image.Image;
 
 public class NormalZombie extends Zombie {
@@ -13,9 +14,9 @@ public class NormalZombie extends Zombie {
     private final Image lostHeadImage;
     private final Image lostHeadAttackImage;
 
-    public NormalZombie(int health,int row) {
+    public NormalZombie(int health, int row, double spawnTime) {
 
-        super(health, .2, 100, 1.3,row);
+        super(health, .2, 100, 1.3, row, spawnTime);
 
         zombieImage =
                 ImageController.getImage("/zombie/normal Zombie/Zombie.gif");
@@ -39,13 +40,13 @@ public class NormalZombie extends Zombie {
                 ImageController.getImage("/zombie/normal Zombie/ZombieLostHeadAttack.gif");
     }
 
-    public NormalZombie(int row) {
-        this(200,row);
+    public NormalZombie(int row, double spawnTime) {
+        this(200, row, spawnTime);
     }
 
     @Override
-    public void attack() {
-
+    public void loadZombie() {
+        NormalZombieController.getNormalZombieController().addNormalZombie(this);
     }
 
     public Image getZombieImage() {

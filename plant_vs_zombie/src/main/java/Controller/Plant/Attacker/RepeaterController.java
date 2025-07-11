@@ -1,5 +1,7 @@
 package Controller.Plant.Attacker;
 
+import Model.Plant.Attacker.Repeater;
+
 public class RepeaterController {
 
     private static RepeaterController instance;
@@ -12,5 +14,8 @@ public class RepeaterController {
             instance = new RepeaterController();
         }
         return instance;
+    }
+
+    public void addRepeater(Repeater repeater) {
     }
 }

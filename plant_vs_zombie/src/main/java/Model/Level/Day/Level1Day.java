@@ -3,10 +3,22 @@ package Model.Level.Day;
 import Model.Level.Level;
 import javafx.scene.image.ImageView;
 
+import java.util.ArrayList;
+
 public class Level1Day extends Level {
 
+    private static Level1Day instance;
+
     Level1Day() {
-        super(1, 1);
+        super(1, 1,1,
+                new ArrayList<>());
+    }
+
+    public static Level1Day getLevel1Day() {
+        if (instance == null) {
+            instance = new Level1Day();
+        }
+        return instance;
     }
 
     @Override
@@ -36,7 +48,7 @@ public class Level1Day extends Level {
     }
 
     @Override
-    protected void initZombiesWithSpawnTimes() {
+    protected void initZombies() {
 
     }
 }

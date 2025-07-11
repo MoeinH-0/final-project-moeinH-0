@@ -14,4 +14,8 @@ public class FumeShroomController {
         }
         return instance;
     }
+
+    public void addFumeShroom(FumeShroom fumeShroom){
+
+    }
 }

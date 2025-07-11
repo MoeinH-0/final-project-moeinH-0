@@ -1,5 +1,7 @@
 package Controller.Zombie;
 
+import Model.Zombie.NewspaperZombie;
+
 public class NewspaperZombieController {
 
     private static NewspaperZombieController instance;
@@ -11,5 +13,8 @@ public class NewspaperZombieController {
             instance = new NewspaperZombieController();
         }
         return instance;
+    }
+
+    public synchronized void addNewspaperZombie(NewspaperZombie newspaperZombie) {
     }
 }

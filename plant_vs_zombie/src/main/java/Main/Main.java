@@ -1,5 +1,8 @@
 package Main;
 
+import Controller.Game.GameController;
+import Model.Account.Player;
+import Model.Database.DataBase;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -9,6 +12,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Objects;
 
 public class Main extends Application {
@@ -20,16 +24,17 @@ public class Main extends Application {
 
         mainStage = stage;
 
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/fxml/Menu/FirstPage.fxml"));
-        Scene scene = new Scene(fxmlLoader.load());
+        try {
+            startGame();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
         mainStage.setFullScreen(true);
         mainStage.setFullScreenExitHint("");
         setIcon();
         mainStage.setTitle("Plants vs Zombies");
-        mainStage.setScene(scene);
         mainStage.show();
-
 
     }
 
@@ -47,5 +52,19 @@ public class Main extends Application {
                 (getClass().getResource
                         ("/menu/icon.png")).toExternalForm()));
 
+    }
+
+    //As long as the game doesn't have a menu
+    private void startGame() throws SQLException {
+
+        DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","",1));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(0));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
+
+        try {
+            GameController.getGameController().startGame(1,1);
+        } catch (SQLException | IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

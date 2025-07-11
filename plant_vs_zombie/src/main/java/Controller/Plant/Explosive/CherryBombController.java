@@ -1,5 +1,7 @@
 package Controller.Plant.Explosive;
 
+import Model.Plant.Explosive.CherryBomb;
+
 public class CherryBombController {
 
     private static CherryBombController instance;
@@ -12,5 +14,8 @@ public class CherryBombController {
             instance = new CherryBombController();
         }
         return instance;
+    }
+
+    public void addCherryBomb(CherryBomb cherryBomb) {
     }
 }

@@ -1,5 +1,7 @@
 package Controller.Zombie;
 
+import Model.Zombie.ScreenDoorZombie;
+
 public class ScreenDoorZombieController {
 
     private static ScreenDoorZombieController instance;
@@ -11,5 +13,8 @@ public class ScreenDoorZombieController {
             instance = new ScreenDoorZombieController();
         }
         return instance;
+    }
+
+    public synchronized void addScreenDoorZombie(ScreenDoorZombie screenDoorZombie) {
     }
 }

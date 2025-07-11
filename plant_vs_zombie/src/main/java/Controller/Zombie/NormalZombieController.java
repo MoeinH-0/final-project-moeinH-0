@@ -1,5 +1,7 @@
 package Controller.Zombie;
 
+import Model.Zombie.NormalZombie;
+
 public class NormalZombieController {
 
     private static NormalZombieController instance;
@@ -11,5 +13,8 @@ public class NormalZombieController {
             instance = new NormalZombieController();
         }
         return instance;
+    }
+
+    public synchronized void addNormalZombie(NormalZombie normalZombie) {
     }
 }

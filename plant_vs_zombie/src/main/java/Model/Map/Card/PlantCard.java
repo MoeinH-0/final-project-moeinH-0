@@ -65,6 +65,6 @@ public abstract class PlantCard {
 
     abstract public Plant getPlant(double posX, int row);
 
-    abstract public void addPlant(Plant plant);
+    abstract public void loadPlant(Plant plant);
 
 }

@@ -1,6 +1,7 @@
 package Model.Zombie;
 
 import Controller.Other.ImageController;
+import Controller.Zombie.ConeHeadZombieController;
 import javafx.scene.image.Image;
 
 public class ConeHeadZombie extends NormalZombie{
@@ -10,9 +11,9 @@ public class ConeHeadZombie extends NormalZombie{
     private final Image coneHeadZombieImage;
     private final Image coneHeadZombieAttackImage;
 
-    public ConeHeadZombie(int row) {
+    public ConeHeadZombie(int row, double spawnTime) {
 
-        super(row);
+        super(row, spawnTime);
         coneHealth = 170;
 
         coneHeadZombieImage =
@@ -23,8 +24,8 @@ public class ConeHeadZombie extends NormalZombie{
     }
 
     @Override
-    public void attack() {
-
+    public void loadZombie() {
+        ConeHeadZombieController.getInstance().addConeHeadZombie(this);
     }
 
     public int getConeHealth() {

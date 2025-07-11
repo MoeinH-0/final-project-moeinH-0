@@ -15,11 +15,12 @@ public abstract class MapInfo {
     private final Image lawnmowerActivatedImage;
     private final Image background;
     private final Image openedDoorImage;
+    private final Image sunImage;
 
     MapInfo(Image background, Image openedDoorImage) {
 
-        this.cellWidth = 0.0;
-        this.cellHeight = 0.0;
+        this.cellWidth = 121.0;
+        this.cellHeight = 144.0;
         this.background = background;
         this.openedDoorImage = openedDoorImage;
 
@@ -34,6 +35,9 @@ public abstract class MapInfo {
 
         lawnmowerActivatedImage =
                 ImageController.getImage("/map/common/lawnmowerActivated.gif");
+
+        sunImage =
+                ImageController.getImage("/map/common/Sun.gif");
     }
 
     public double getCellWidth() {
@@ -66,5 +70,9 @@ public abstract class MapInfo {
 
     public Image getOpenedDoorImage() {
         return openedDoorImage;
+    }
+
+    public Image getSunImage() {
+        return sunImage;
     }
 }

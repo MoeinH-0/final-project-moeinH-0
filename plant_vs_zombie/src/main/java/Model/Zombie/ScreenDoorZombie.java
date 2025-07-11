@@ -2,6 +2,7 @@ package Model.Zombie;
 
 
 import Controller.Other.ImageController;
+import Controller.Zombie.ScreenDoorZombieController;
 import javafx.scene.image.Image;
 
 public class ScreenDoorZombie extends NormalZombie {
@@ -12,8 +13,8 @@ public class ScreenDoorZombie extends NormalZombie {
     private final Image screenDoorZombieLostHeadAttackImage;
     private int doorHealth;
 
-    private ScreenDoorZombie(int row) {
-        super(400, row);
+    private ScreenDoorZombie(int row , double spawnTime) {
+        super(400, row, spawnTime);
         doorHealth = 700;
 
         screenDoorZombieImage =
@@ -30,7 +31,8 @@ public class ScreenDoorZombie extends NormalZombie {
     }
 
     @Override
-    public void attack() {
+    public void loadZombie() {
+        ScreenDoorZombieController.getInstance().addScreenDoorZombie(this);
     }
 
     public Image getScreenDoorZombieImage() {

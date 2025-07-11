@@ -1,5 +1,7 @@
 package Controller.Zombie;
 
+import Model.Zombie.FlagZombie;
+
 public class FlagZombieController {
 
     private static FlagZombieController instance;
@@ -12,5 +14,8 @@ public class FlagZombieController {
             instance = new FlagZombieController();
         }
         return instance;
+    }
+
+    public synchronized void addFlagZombie(FlagZombie flagZombie) {
     }
 }

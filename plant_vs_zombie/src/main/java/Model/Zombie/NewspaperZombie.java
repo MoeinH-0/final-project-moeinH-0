@@ -1,6 +1,7 @@
 package Model.Zombie;
 
 import Controller.Other.ImageController;
+import Controller.Zombie.NewspaperZombieController;
 import javafx.scene.image.Image;
 
 public class NewspaperZombie extends Zombie {
@@ -18,9 +19,9 @@ public class NewspaperZombie extends Zombie {
     private final Image lostHeadWalkImage;
     private final Image lostNewspaperImage;
 
-    public NewspaperZombie(int row) {
+    public NewspaperZombie(int row, double spawnTime) {
 
-        super(180, .2, 100, 1.3, row);
+        super(180, .2, 100, 1.3, row, spawnTime);
         this.secondSpeed = .5;
 
         dieImage =
@@ -52,8 +53,9 @@ public class NewspaperZombie extends Zombie {
     }
 
     @Override
-    public void attack() {
-
+    public void loadZombie() {
+        NewspaperZombieController.
+                getNewspaperZombieController().addNewspaperZombie(this);
     }
 
     public double getSecondSpeed() {

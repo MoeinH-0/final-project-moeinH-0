@@ -1,6 +1,7 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
+import Controller.Plant.Attacker.SnowPeaController;
 import Model.Plant.Attacker.SnowPea;
 import Model.Plant.Plant;
 
@@ -29,7 +30,7 @@ public class SnowPeaCard extends PlantCard {
     }
 
     @Override
-    public void addPlant(Plant plant) {
-
+    public void loadPlant(Plant plant) {
+        SnowPeaController.getSnowPeaController().addSnowPea((SnowPea) plant);
     }
 }

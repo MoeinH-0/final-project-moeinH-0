@@ -11,9 +11,9 @@ public class Sunflower extends SunProducer {
     public Sunflower(double posX, int row) {
         super(true, 50,
                 ImageController.getImage("/plant/sunflower/SunFlower1.gif"),
-                300, 24, 25, posX, row);
+                300, 13, 25, posX, row);
 
-        firstSunGenerateTime = 15;
+        firstSunGenerateTime = 8;
     }
 
     public int getFirstSunGenerateTime() {

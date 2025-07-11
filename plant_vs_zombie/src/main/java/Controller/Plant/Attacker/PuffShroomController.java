@@ -1,5 +1,7 @@
 package Controller.Plant.Attacker;
 
+import Model.Plant.Attacker.PuffShroom;
+
 public class PuffShroomController {
 
     private static PuffShroomController instance;
@@ -11,5 +13,8 @@ public class PuffShroomController {
             instance = new PuffShroomController();
         }
         return instance;
+    }
+
+    public void addPuffShroom(PuffShroom puffShroom) {
     }
 }

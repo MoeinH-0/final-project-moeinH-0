@@ -1,5 +1,7 @@
 package Controller.Zombie;
 
+import Model.Zombie.ConeHeadZombie;
+
 public class ConeHeadZombieController {
 
     private static ConeHeadZombieController instance;
@@ -13,4 +15,6 @@ public class ConeHeadZombieController {
         return instance;
     }
 
+    public synchronized void addConeHeadZombie(ConeHeadZombie coneHeadZombie) {
+    }
 }

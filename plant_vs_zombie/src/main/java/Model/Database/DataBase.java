@@ -3,7 +3,12 @@ package Model.Database;
 import Controller.Account.PlayerController;
 import Model.Account.Player;
 import Model.Level.Day.Level1Day;
-import Model.Level.Level;
+import Model.Level.Day.Level2Day;
+import Model.Level.Day.Level3Day;
+import Model.Level.Fog.Level1Fog;
+import Model.Level.Night.*;
+import Model.Level.Roof.Level1Roof;
+import Model.Level.Pool.Level1Pool;
 import Model.Map.Card.*;
 import Model.Plant.Plant;
 import Model.Plant.SunProducer.Sunflower;
@@ -19,8 +24,6 @@ public class DataBase {
 
     private static DataBase instance;
 
-    private ArrayList<Zombie> currentZombies;
-    private ArrayList<Plant> currentPlants;
     private final Connection connection;
     private final ArrayList<ArrayList<Level>> levels;
     private final ArrayList<PlantCard> allPlantCards;
@@ -46,23 +49,23 @@ public class DataBase {
     private void initLevels() {
 
         ArrayList<Level> DayLevels = new ArrayList<>();
-        DayLevels.add();
-        DayLevels.add();
-        DayLevels.add();
+        DayLevels.add(Level1Day.getLevel1Day());
+        DayLevels.add(Level2Day.getLevel2Day());
+        DayLevels.add(Level3Day.getLevel3Day());
 
         ArrayList<Level> NightLevels = new ArrayList<>();
-        NightLevels.add();
-        NightLevels.add();
-        NightLevels.add();
+        NightLevels.add(Level1Night.getLevel1Night());
+        NightLevels.add(Level2Night.getLevel2Night());
+        NightLevels.add(Level3Night.getLevel3Night());
 
         ArrayList<Level> PoolLevels = new ArrayList<>();
-        PoolLevels.add();
+        PoolLevels.add(Level1Pool.getLevel1Pool());
 
         ArrayList<Level> FogLevels = new ArrayList<>();
-        FogLevels.add();
+        FogLevels.add(Level1Fog.getLevel1Fog());
 
         ArrayList<Level> RoofLevels = new ArrayList<>();
-        RoofLevels.add();
+        RoofLevels.add(Level1Roof.getLevel1Roof());
 
         levels.add(DayLevels);
         levels.add(NightLevels);
@@ -90,24 +93,8 @@ public class DataBase {
         return connection;
     }
 
-    public ArrayList<Zombie> getCurrentZombies() {
-        return currentZombies;
-    }
-
     public ArrayList<ArrayList<Level>> getLevels() {
         return levels;
-    }
-
-    public void setCurrentZombies(ArrayList<Zombie> currentZombies) {
-        this.currentZombies = currentZombies;
-    }
-
-    public ArrayList<Plant> getCurrentPlants() {
-        return currentPlants;
-    }
-
-    public void setCurrentPlants(ArrayList<Plant> currentPlants) {
-        this.currentPlants = currentPlants;
     }
 
     public Player getCurrentPlayer() {
