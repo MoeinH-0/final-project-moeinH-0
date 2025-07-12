@@ -22,7 +22,8 @@ public class PuffShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/puff-shroom.png"),
                 ImageController.getImage("/map/card/waiting/puff-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/puf-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/puf-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/puf-shroom.png"),
+                0, "PuffShroom");
     }
 
     @Override

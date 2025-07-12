@@ -23,7 +23,8 @@ public class DoomShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/doom-shroom.png"),
                 ImageController.getImage("/map/card/waiting/doom-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/doom-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/doom-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/doom-shroom.png"),
+                125,"DoomShroom");
     }
 
     @Override

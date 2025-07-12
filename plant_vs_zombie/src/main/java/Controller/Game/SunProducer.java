@@ -1,6 +1,7 @@
 package Controller.Game;
 
 import Controller.Other.Distance;
+import Controller.Other.ImageController;
 import javafx.animation.*;
 import javafx.application.Platform;
 import javafx.scene.image.ImageView;
@@ -41,6 +42,7 @@ public class SunProducer {
                     sun.setFitWidth(100);
                     sun.setFitHeight(100);
                     sun.setPreserveRatio(true);
+                    ImageController.setHandCursorOnHover(sun);
 
                     Random random = new Random();
                     int posX = random.nextInt(901) + 300;

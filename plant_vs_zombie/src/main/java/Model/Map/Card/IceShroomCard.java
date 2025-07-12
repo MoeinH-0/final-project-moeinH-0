@@ -21,7 +21,8 @@ public class IceShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/ice-shroom.png"),
                 ImageController.getImage("/map/card/waiting/ice-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/ice-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/ice-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/ice-shroom.png"),
+                75,"IceShroom");
     }
 
     @Override

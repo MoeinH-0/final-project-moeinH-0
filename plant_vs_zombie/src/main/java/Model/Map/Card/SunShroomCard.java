@@ -21,7 +21,8 @@ public class SunShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/sun-shroom.png"),
                 ImageController.getImage("/map/card/waiting/sun-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/sun-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/sun-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/sun-shroom.png"),
+                25,"SunShroom");
     }
 
     @Override

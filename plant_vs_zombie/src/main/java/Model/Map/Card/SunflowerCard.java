@@ -21,7 +21,8 @@ public class SunflowerCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/sunflower.png"),
                 ImageController.getImage("/map/card/waiting/sunflower2.png"),
                 ImageController.getImage("/map/plant/normal/sunflower.gif"),
-                ImageController.getImage("/map/plant/transparent/sunflower.png"));
+                ImageController.getImage("/map/plant/transparent/sunflower.png"),
+                25, "Sunflower");
     }
 
     @Override

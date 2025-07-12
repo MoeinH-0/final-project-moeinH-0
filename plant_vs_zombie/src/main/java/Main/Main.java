@@ -67,4 +67,8 @@ public class Main extends Application {
             throw new RuntimeException(e);
         }
     }
+
+    public static Scene getScene() {
+        return mainStage.getScene();
+    }
 }

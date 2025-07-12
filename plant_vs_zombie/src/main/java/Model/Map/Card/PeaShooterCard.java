@@ -21,7 +21,8 @@ public class PeaShooterCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/peashooter.png"),
                 ImageController.getImage("/map/card/waiting/peashooter2.png"),
                 ImageController.getImage("/map/plant/normal/peashooter.gif"),
-                ImageController.getImage("/map/plant/transparent/peashooter.png"));
+                ImageController.getImage("/map/plant/transparent/peashooter.png"),
+                100,"PeaShooter");
     }
 
     @Override

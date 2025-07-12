@@ -21,7 +21,8 @@ public class CherryBombCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/cherry bomb.png"),
                 ImageController.getImage("/map/card/waiting/cherry bomb2.png"),
                 ImageController.getImage("/map/plant/normal/cherry-bomb.gif"),
-                ImageController.getImage("/map/plant/transparent/cherry bomb.png"));
+                ImageController.getImage("/map/plant/transparent/cherry bomb.png"),
+                150,"CherryBomb");
     }
 
     @Override

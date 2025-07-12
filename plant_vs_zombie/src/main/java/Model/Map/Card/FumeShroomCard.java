@@ -22,7 +22,8 @@ public class FumeShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/fume-shroom.png"),
                 ImageController.getImage("/map/card/waiting/fume-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/fume-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/fume-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/fume-shroom.png"),
+                75,"FumeShroom");
     }
 
     @Override

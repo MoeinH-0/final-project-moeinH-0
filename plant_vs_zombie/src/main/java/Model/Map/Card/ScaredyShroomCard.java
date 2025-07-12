@@ -21,7 +21,8 @@ public class ScaredyShroomCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/scaredy-shroom.png"),
                 ImageController.getImage("/map/card/waiting/scaredy-shroom2.png"),
                 ImageController.getImage("/map/plant/normal/scary-shroom.gif"),
-                ImageController.getImage("/map/plant/transparent/scary-shroom.png"));
+                ImageController.getImage("/map/plant/transparent/scary-shroom.png"),
+                25, "ScaredyShroom");
     }
 
     @Override

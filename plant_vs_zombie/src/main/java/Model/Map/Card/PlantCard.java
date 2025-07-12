@@ -12,15 +12,19 @@ public abstract class PlantCard {
     private final Image transparentPlantImage;
     private boolean isPurchasable = false;
     private boolean isCoolingDown = false;
+    private final int sunCost;
+    private final String plantName;
 
     public PlantCard(Image cardImage, Image selectedCardImage, Image waitingCardImage,
-                     Image normalPlantImage, Image transparentPlantImage) {
+                     Image normalPlantImage, Image transparentPlantImage, int sunCost, String plantName) {
 
         this.cardImage = cardImage;
         this.selectedCardImage = selectedCardImage;
         this.waitingCardImage = waitingCardImage;
         this.normalPlantImage = normalPlantImage;
         this.transparentPlantImage = transparentPlantImage;
+        this.sunCost = sunCost;
+        this.plantName = plantName;
     }
 
     public Image getCardImage() {
@@ -45,6 +49,10 @@ public abstract class PlantCard {
 
     public Image getTransparentPlantImage() {
         return transparentPlantImage;
+    }
+
+    public int getSunCost() {
+        return sunCost;
     }
 
     public boolean isPurchasable() {

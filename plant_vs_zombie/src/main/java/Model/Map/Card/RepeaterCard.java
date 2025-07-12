@@ -21,7 +21,8 @@ public class RepeaterCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/repeater.png"),
                 ImageController.getImage("/map/card/waiting/repeater2.png"),
                 ImageController.getImage("/map/plant/normal/repeater.gif"),
-                ImageController.getImage("/map/plant/transparent/repeater.png"));
+                ImageController.getImage("/map/plant/transparent/repeater.png"),
+                200, "Repeater");
     }
 
     @Override

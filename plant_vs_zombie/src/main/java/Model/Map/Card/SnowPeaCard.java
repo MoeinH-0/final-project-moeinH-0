@@ -21,7 +21,8 @@ public class SnowPeaCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/snow pea.png"),
                 ImageController.getImage("/map/card/waiting/snow pea2.png"),
                 ImageController.getImage("/map/plant/normal/SnowPea.gif"),
-                ImageController.getImage("/map/plant/transparent/SnowPea.png"));
+                ImageController.getImage("/map/plant/transparent/SnowPea.png"),
+                175, "SnowPea");
     }
 
     @Override

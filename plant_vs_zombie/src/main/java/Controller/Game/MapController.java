@@ -1,5 +1,6 @@
 package Controller.Game;
 
+import Controller.Other.ImageController;
 import Model.Database.DataBase;
 import Model.Level.Level;
 import Model.Map.Card.PlantCard;
@@ -26,8 +27,12 @@ public class MapController {
     private ArrayList<ImageView> lawnMowers;
     private Level currentLevel;
     private ArrayList<PlantCard> cards;
+    private ArrayList<ImageView> cardImageViews;
 
-    private MapController() {}
+
+    private MapController() {
+
+    }
 
     public static MapController getMaoController() {
         if (instance == null)
@@ -49,11 +54,14 @@ public class MapController {
 
         cards = DataBase.getDataBase().getCurrentPlayer().getOwnedCards();
         if (cards.size() <= 8){
+            cardImageViews = new ArrayList<>();
             for (PlantCard card : cards){
                 ImageView imageView = new ImageView(card.getCardImage());
                 imageView.setFitWidth(67);
                 imageView.setFitHeight(97);
+                ImageController.setHandCursorOnHover(imageView);
                 cardBar.getChildren().add(imageView);
+                cardImageViews.add(imageView);
             }
             return cards;
         }
@@ -115,5 +123,9 @@ public class MapController {
 
     public MapInfo getMapInfo() {
         return mapInfo;
+    }
+
+    public ArrayList<ImageView> getCardImageViews() {
+        return cardImageViews;
     }
 }

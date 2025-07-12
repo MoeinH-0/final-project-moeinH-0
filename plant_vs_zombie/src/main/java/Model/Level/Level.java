@@ -50,7 +50,7 @@ public abstract class Level {
         return mapInfo;
     }
 
-    public ImageView[][] getMapImageView() {
+    public ImageView[][] getMapImageViews() {
         initMapImageView();
         return mapImageView;
     }
