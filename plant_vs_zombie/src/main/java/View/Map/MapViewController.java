@@ -2,6 +2,7 @@ package View.Map;
 
 import Controller.Game.GameController;
 import Controller.Game.MapController;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -48,9 +49,9 @@ public class MapViewController {
     Thread keepFrontCardBar = new Thread(() -> {
         while (true) {
             if (GameController.getGameController().isGameRunning()) {
-
-                cardBar.toFront();
-
+                Platform.runLater(() -> {
+                    cardBar.toFront();
+                });
                 try {
                     Thread.sleep(2000);
                 } catch (InterruptedException e) {

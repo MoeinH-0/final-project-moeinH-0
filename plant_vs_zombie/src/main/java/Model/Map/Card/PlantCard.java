@@ -32,13 +32,8 @@ public abstract class PlantCard {
     }
 
     public Image getSelectedCardImage() {
-        return cardImage;
-    }
-
-    public Image getTransparentCardImage() {
         return selectedCardImage;
     }
-
     public Image getWaitingCardImage() {
         return waitingCardImage;
     }
@@ -69,6 +64,10 @@ public abstract class PlantCard {
 
     public void setCoolingDown(boolean coolingDown) {
         isCoolingDown = coolingDown;
+    }
+
+    public String getPlantName() {
+        return plantName;
     }
 
     abstract public Plant getPlant(double posX, int row);
