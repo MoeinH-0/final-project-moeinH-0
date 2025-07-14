@@ -1,20 +1,33 @@
 package Controller.Zombie;
 
+import Controller.Game.GameController;
 import Model.Zombie.ConeHeadZombie;
+import Model.Zombie.Zombie;
 
-public class ConeHeadZombieController {
+public class ConeHeadZombieController extends ZombieController {
 
-    private static ConeHeadZombieController instance;
-
-    private ConeHeadZombieController() {}
-
-    public static ConeHeadZombieController getInstance() {
-        if (instance == null) {
-            instance = new ConeHeadZombieController();
-        }
-        return instance;
+    public ConeHeadZombieController(ConeHeadZombie zombie) {
+        super(zombie);
     }
 
-    public synchronized void addConeHeadZombie(ConeHeadZombie coneHeadZombie) {
+    @Override
+    public void activeZombie() {
+        setPlantsInRow();
+        setAnchorPane();
+
+    }
+
+    @Override
+    protected void setPlantsInRow() {
+        plants =
+                GameController.getGameController().
+                        getCurrentPlants(zombie.getRow());
+    }
+
+    @Override
+    protected void setAnchorPane() {
+        anchorPane =
+                GameController.
+                        getGameController().getAnchorPane();
     }
 }

@@ -9,7 +9,7 @@ public class Level1Day extends Level {
 
     private static Level1Day instance;
 
-    Level1Day() {
+    private Level1Day() {
         super(1, 1,1,
                 new ArrayList<>());
     }

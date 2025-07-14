@@ -17,6 +17,7 @@ public class NormalZombie extends Zombie {
     public NormalZombie(int health, int row, double spawnTime) {
 
         super(health, .2, 100, 1.3, row, spawnTime);
+        addZombieToController();
 
         zombieImage =
                 ImageController.getImage("/zombie/normal Zombie/Zombie.gif");
@@ -45,8 +46,8 @@ public class NormalZombie extends Zombie {
     }
 
     @Override
-    public void loadZombie() {
-        NormalZombieController.getNormalZombieController().addNormalZombie(this);
+    void addZombieToController() {
+        controller = new NormalZombieController(this);
     }
 
     public Image getZombieImage() {

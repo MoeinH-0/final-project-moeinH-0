@@ -1,5 +1,7 @@
 package Model.Zombie;
 
+import Controller.Zombie.ZombieController;
+
 public abstract class Zombie {
 
     private int health;
@@ -9,8 +11,10 @@ public abstract class Zombie {
     private final int damage;
     private final double attackCooldown;
     private final double spawnTime;
+    public ZombieController controller;
 
-    public Zombie(int health, double speed, int damage, double attackCooldown, int row, double spawnTime) {
+    public Zombie(int health, double speed, int damage,
+                  double attackCooldown, int row, double spawnTime) {
         this.health = health;
         this.speed = speed;
         this.damage = damage;
@@ -19,7 +23,7 @@ public abstract class Zombie {
         this.spawnTime = spawnTime;
     }
 
-    abstract public void loadZombie();
+    abstract void addZombieToController();
 
     public synchronized int getHealth() {
         return health;

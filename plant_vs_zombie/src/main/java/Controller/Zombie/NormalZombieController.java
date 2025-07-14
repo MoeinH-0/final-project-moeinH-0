@@ -1,20 +1,33 @@
 package Controller.Zombie;
 
+import Controller.Game.GameController;
 import Model.Zombie.NormalZombie;
+import Model.Zombie.Zombie;
 
-public class NormalZombieController {
+public class NormalZombieController extends ZombieController{
 
-    private static NormalZombieController instance;
-
-    private NormalZombieController() {}
-
-    public static NormalZombieController getNormalZombieController() {
-        if (instance == null) {
-            instance = new NormalZombieController();
-        }
-        return instance;
+    public NormalZombieController(NormalZombie normalZombie) {
+        super(normalZombie);
     }
 
-    public synchronized void addNormalZombie(NormalZombie normalZombie) {
+    @Override
+    public void activeZombie() {
+        setPlantsInRow();
+        setAnchorPane();
+
+    }
+
+    @Override
+    protected void setPlantsInRow() {
+        plants =
+                GameController.getGameController().
+                        getCurrentPlants(zombie.getRow());
+    }
+
+    @Override
+    protected void setAnchorPane() {
+        anchorPane =
+                GameController.
+                        getGameController().getAnchorPane();
     }
 }

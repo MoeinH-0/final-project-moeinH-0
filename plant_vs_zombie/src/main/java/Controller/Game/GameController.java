@@ -1,14 +1,17 @@
 package Controller.Game;
 
+import Controller.Zombie.FinalWaveZombieController;
 import Main.Main;
 import Model.Database.DataBase;
 import Model.Level.Level;
 import Model.Map.Card.PlantCard;
 import Model.Plant.Plant;
+import Model.Zombie.FinalWaveZombie;
 import Model.Zombie.Zombie;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 
@@ -32,8 +35,9 @@ public class GameController {
     private ArrayList<ImageView> cardImageViews;
     private PlantCard selectedCard = null;
     private ArrayList<ArrayList<Zombie>> currentZombies;
-    private ArrayList<Plant> currentPlants;
+    private ArrayList<ArrayList<Plant>> currentPlants;
     private ImageView followingPlantImage;
+    private MapController mapController;
 
     private GameController() {
         try {
@@ -41,6 +45,8 @@ public class GameController {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
+        mapController = MapController.getMaoController();
     }
 
     public static GameController getGameController() {
@@ -53,9 +59,11 @@ public class GameController {
 
         isGameRunning = true;
         currentZombies = new ArrayList<>();
-        for (int i = 0; i < 5; i++)
-            currentZombies.add(new ArrayList<>());
         currentPlants = new ArrayList<>();
+        for (int i = 0; i < 5; i++){
+            currentZombies.add(new ArrayList<>());
+            currentPlants.add(new ArrayList<>());
+        }
         currentLevel = dataBase.getLevels().get(chapter - 1).get(level - 1);
         mapData = currentLevel.getMapInfo();
         mapImages = currentLevel.getMapImageViews();
@@ -68,35 +76,42 @@ public class GameController {
         followingPlantImage.setPreserveRatio(true);
         followingPlantImage.setMouseTransparent(true);
         initFollowingPlantImage();
+        shovelHandle();
 
-        currentCards = MapController.getMaoController().buildMap(currentLevel);
+        mapController.progressBarHandle();
+        mapController.showWaves();
+        mapController.showFinalWave();
+
+        currentCards = mapController.buildMap(currentLevel);
         if (currentCards.isEmpty())
-            MapController.getMaoController().chooseCards();
-        cardImageViews = MapController.getMaoController().getCardImageViews();
+            mapController.chooseCards();
+        cardImageViews = mapController.getCardImageViews();
         anchorPane.getChildren().addAll(followingPlantImage);
         enablePlantCardSelection();
 
         loadZombies();
+        initFinalWaveZombies();
 
         if (chapter % 2 == 1)
             SunProducer.getInstance().start();
 
         initMapTileEvents();
 
+
     }
 
     private void loadZombies() {
         new Thread(() -> {
             for (int i = 0; i < currentLevel.getZombies().size() && isGameRunning; i++) {
-                int finalI = i;
+                Zombie zombie = currentLevel.getZombies().get(i);
                 new Thread(() -> {
                     try {
-                        Thread.sleep((long) (currentLevel.getZombies()
-                                .get(finalI).getSpawnTime() * 1000));
+                        Thread.sleep((long) (zombie.getSpawnTime() * 1000));
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
-                    currentLevel.getZombies().get(finalI).loadZombie();
+                    zombie.loadZombie();
+                    currentZombies.get(zombie.getRow()).add(zombie);
                 }).start();
             }
         }).start();
@@ -118,6 +133,15 @@ public class GameController {
             });
 
         }
+    }
+
+    public void endGame(boolean isWinner) throws IOException {
+        isGameRunning = false;
+        mapController.endGame(isWinner);
+        SunProducer.getInstance().stop();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/Menu.fxml"));
+        Main.setScene(new Scene(fxmlLoader.load()));
+
     }
 
     private void initMapTileEvents() {
@@ -150,6 +174,7 @@ public class GameController {
                     Plant plant = selectedCard.getPlant(posX, finalI);
                     tileImage.setImage(plant.getPalntImage());
                     selectedCard.loadPlant(plant);
+                    currentPlants.get(finalI).add(plant);
                     setSunAmount(getSunAmount() - plant.getSunCost());
                     selectedCard = null;
                 });
@@ -172,6 +197,36 @@ public class GameController {
             followingPlantImage.setLayoutX(event.getSceneX() - followingPlantImage.getFitWidth() / 2);
             followingPlantImage.setLayoutY(event.getSceneY() - followingPlantImage.getFitHeight() / 2 - 40);
         });
+    }
+
+    public void activeLawnMower(int row) {
+
+    }
+
+    private void shovelHandle() {
+
+    }
+
+
+    public void setTileEmpty(double posX, int row) {
+
+    }
+
+    private void initFinalWaveZombies() {
+        new Thread(() -> {
+            for (int i = 0; i < currentLevel.getFinalWaveZombies().size() && isGameRunning; i++) {
+                FinalWaveZombie zombie = currentLevel.getFinalWaveZombies().get(i);
+                new Thread(() -> {
+                    try {
+                        Thread.sleep((long) (currentLevel.getFinalWaveSpawnTime() * 1000));
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    FinalWaveZombieController.getInstance().addFinalWaveZombie(zombie);
+                    currentZombies.get(zombie.getZombie().getRow()).add(zombie.getZombie());
+                }).start();
+            }
+        }).start();
     }
 
     public void setSunAmountLabel(Label sunAmount) {
@@ -204,5 +259,9 @@ public class GameController {
 
     public ArrayList<Zombie> getCurrentZombies(int row) {
         return currentZombies.get(row);
+    }
+
+    public ArrayList<Plant> getCurrentPlants(int row) {
+
     }
 }

@@ -23,6 +23,7 @@ public class NewspaperZombie extends Zombie {
 
         super(180, .2, 100, 1.3, row, spawnTime);
         this.secondSpeed = .5;
+        addZombieToController();
 
         dieImage =
                 ImageController.getImage("/zombie/Newspaper Zombie/Die.gif");
@@ -53,9 +54,8 @@ public class NewspaperZombie extends Zombie {
     }
 
     @Override
-    public void loadZombie() {
-        NewspaperZombieController.
-                getNewspaperZombieController().addNewspaperZombie(this);
+    void addZombieToController() {
+        controller = new NewspaperZombieController(this);
     }
 
     public double getSecondSpeed() {

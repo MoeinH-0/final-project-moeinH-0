@@ -72,9 +72,13 @@ public class MapController {
         return new ArrayList<>();
     }
 
-    public void EndGame(boolean gameOver) {
+    public void endGame(boolean isWinner) {
         cardBar.getChildren().clear();
-
+        ImageView imageView;
+        
+        if (isWinner)
+        else
+            anchorPane.getChildren().addAll()
     }
 
     private void initLawnMowers() {
@@ -103,6 +107,19 @@ public class MapController {
 
     public void setSunAmount(Label sunAmount) {
         this.sunAmount = sunAmount;
+    }
+
+
+    protected void progressBarHandle(){
+
+    }
+
+    protected void showWaves(){
+
+    }
+
+    protected void showFinalWave(){
+
     }
 
     public void setOpenedDoorImage(ImageView openedDoorImage) {

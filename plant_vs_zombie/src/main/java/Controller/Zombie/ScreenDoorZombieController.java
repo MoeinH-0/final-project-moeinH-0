@@ -1,20 +1,34 @@
 package Controller.Zombie;
 
+import Controller.Game.GameController;
 import Model.Zombie.ScreenDoorZombie;
+import Model.Zombie.Zombie;
 
-public class ScreenDoorZombieController {
+public class ScreenDoorZombieController extends ZombieController{
 
-    private static ScreenDoorZombieController instance;
 
-    private ScreenDoorZombieController() {}
-
-    public static ScreenDoorZombieController getInstance() {
-        if (instance == null) {
-            instance = new ScreenDoorZombieController();
-        }
-        return instance;
+    public ScreenDoorZombieController(ScreenDoorZombie zombie) {
+        super(zombie);
     }
 
-    public synchronized void addScreenDoorZombie(ScreenDoorZombie screenDoorZombie) {
+    @Override
+    public void activeZombie() {
+        setPlantsInRow();
+        setAnchorPane();
+
+    }
+
+    @Override
+    protected void setPlantsInRow() {
+        plants =
+                GameController.getGameController().
+                        getCurrentPlants(zombie.getRow());
+    }
+
+    @Override
+    protected void setAnchorPane() {
+        anchorPane =
+                GameController.
+                        getGameController().getAnchorPane();
     }
 }

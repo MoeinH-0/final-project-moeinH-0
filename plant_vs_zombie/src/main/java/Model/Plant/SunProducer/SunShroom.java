@@ -14,11 +14,11 @@ public class SunShroom extends SunProducer{
     public SunShroom(double posX, int row) {
         super(false, 25,
                 ImageController.getImage("/plant/sun-shroom/SunShroom.gif"),
-                300, 13, 15, posX, row);
+                300, 13, 30, posX, row);
 
-        firstSunGenerateTime = 8;
-        sunAmountAfterGrow = 25;
-        growTime = 60;
+        firstSunGenerateTime = 15;
+        sunAmountAfterGrow = 50;
+        growTime = 40;
         growImage = ImageController.getImage("/plant/sun-shroom/SunShroom2.gif");
         sleepImage = ImageController.getImage("/plant/sun-shroom/SunShroomSleep.gif");
     }

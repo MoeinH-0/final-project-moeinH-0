@@ -2,6 +2,7 @@ package Model.Zombie;
 
 
 import Controller.Other.ImageController;
+import Controller.Zombie.NormalZombieController;
 import Controller.Zombie.ScreenDoorZombieController;
 import javafx.scene.image.Image;
 
@@ -16,6 +17,7 @@ public class ScreenDoorZombie extends NormalZombie {
     private ScreenDoorZombie(int row , double spawnTime) {
         super(400, row, spawnTime);
         doorHealth = 700;
+        addZombieToController();
 
         screenDoorZombieImage =
                 ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombie.gif");
@@ -31,8 +33,8 @@ public class ScreenDoorZombie extends NormalZombie {
     }
 
     @Override
-    public void loadZombie() {
-        ScreenDoorZombieController.getInstance().addScreenDoorZombie(this);
+    void addZombieToController() {
+        controller = new ScreenDoorZombieController(this);
     }
 
     public Image getScreenDoorZombieImage() {

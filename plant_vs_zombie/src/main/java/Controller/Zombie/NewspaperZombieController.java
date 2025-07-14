@@ -1,20 +1,33 @@
 package Controller.Zombie;
 
+import Controller.Game.GameController;
 import Model.Zombie.NewspaperZombie;
+import Model.Zombie.Zombie;
 
-public class NewspaperZombieController {
+public class NewspaperZombieController extends ZombieController{
 
-    private static NewspaperZombieController instance;
-
-    private NewspaperZombieController() {}
-
-    public static NewspaperZombieController getNewspaperZombieController() {
-        if (instance == null) {
-            instance = new NewspaperZombieController();
-        }
-        return instance;
+    public NewspaperZombieController(NewspaperZombie zombie) {
+        super(zombie);
     }
 
-    public synchronized void addNewspaperZombie(NewspaperZombie newspaperZombie) {
+    @Override
+    public void activeZombie() {
+        setPlantsInRow();
+        setAnchorPane();
+
+    }
+
+    @Override
+    protected void setPlantsInRow() {
+        plants =
+                GameController.getGameController().
+                        getCurrentPlants(zombie.getRow());
+    }
+
+    @Override
+    protected void setAnchorPane() {
+        anchorPane =
+                GameController.
+                        getGameController().getAnchorPane();
     }
 }

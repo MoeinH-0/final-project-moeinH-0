@@ -84,7 +84,7 @@ public class SunProducer {
                             transition1.play();
                             transition1.setOnFinished(event2 -> {
                                 anchorPane.getChildren().remove(sun);
-                                gameController.setSunAmount(gameController.getSunAmount() + 25);
+                                gameController.setSunAmount(gameController.getSunAmount() + 50);
                             });
                         });
 
@@ -96,7 +96,7 @@ public class SunProducer {
         sunProducerTimeLine.play();
     }
 
-    private void stop() {
+    public void stop() {
         sunProducerTimeLine.stop();
     }
 }

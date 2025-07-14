@@ -1,21 +1,34 @@
 package Controller.Zombie;
 
+import Controller.Game.GameController;
 import Model.Zombie.FlagZombie;
+import Model.Zombie.Zombie;
 
-public class FlagZombieController {
+public class FlagZombieController extends ZombieController{
 
-    private static FlagZombieController instance;
 
-    private FlagZombieController() {
+    public FlagZombieController(FlagZombie zombie) {
+        super(zombie);
     }
 
-    public static FlagZombieController getFlagZombieController() {
-        if (instance == null) {
-            instance = new FlagZombieController();
-        }
-        return instance;
+    @Override
+    public void activeZombie() {
+        setPlantsInRow();
+        setAnchorPane();
+
     }
 
-    public synchronized void addFlagZombie(FlagZombie flagZombie) {
+    @Override
+    protected void setPlantsInRow() {
+        plants =
+                GameController.getGameController().
+                        getCurrentPlants(zombie.getRow());
+    }
+
+    @Override
+    protected void setAnchorPane() {
+        anchorPane =
+                GameController.
+                        getGameController().getAnchorPane();
     }
 }

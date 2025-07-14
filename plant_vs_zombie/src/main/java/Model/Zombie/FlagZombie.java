@@ -29,8 +29,8 @@ public class FlagZombie extends NormalZombie{
     }
 
     @Override
-    public void loadZombie() {
-        FlagZombieController.getFlagZombieController().addFlagZombie(this);
+    void addZombieToController() {
+        controller = new FlagZombieController(this);
     }
 
     public Image getFlagZombieImage() {
