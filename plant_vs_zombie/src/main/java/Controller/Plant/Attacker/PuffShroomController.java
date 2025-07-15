@@ -1,20 +1,33 @@
 package Controller.Plant.Attacker;
 
+import Controller.Game.GameController;
+import Controller.Plant.PlantController;
 import Model.Plant.Attacker.PuffShroom;
+import Model.Plant.Plant;
+import Model.Zombie.Zombie;
 
-public class PuffShroomController {
+import java.util.ArrayList;
 
-    private static PuffShroomController instance;
+public class PuffShroomController extends PlantController {
 
-    private PuffShroomController() {}
+    private final Plant plant;
+    private ArrayList<Zombie> zombies;
 
-    public static PuffShroomController getPuffShroomController() {
-        if (instance == null) {
-            instance = new PuffShroomController();
-        }
-        return instance;
+    public PuffShroomController(PuffShroom plant) {
+        super(plant);
+        this.plant = plant;
     }
 
-    public void addPuffShroom(PuffShroom puffShroom) {
+
+    @Override
+    public void activePlant() {
+        getZombies();
     }
+
+    private void getZombies(){
+        zombies = GameController.
+                getGameController().
+                getCurrentZombies(plant.getRow());
+    }
+
 }

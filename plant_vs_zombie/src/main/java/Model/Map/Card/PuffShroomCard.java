@@ -1,8 +1,6 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.Attacker.PeashooterController;
-import Controller.Plant.Attacker.PuffShroomController;
 import Model.Plant.Attacker.PuffShroom;
 import Model.Plant.Plant;
 
@@ -27,12 +25,8 @@ public class PuffShroomCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new PuffShroom(posX, row);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new PuffShroom(posX, row, posY, column);
     }
 
-    @Override
-    public void loadPlant(Plant plant) {
-        PuffShroomController.getPuffShroomController().addPuffShroom((PuffShroom) plant);
-    }
 }

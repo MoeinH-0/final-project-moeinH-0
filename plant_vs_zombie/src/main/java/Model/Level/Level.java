@@ -15,8 +15,8 @@ public abstract class Level {
     protected final int levelNumber;
     protected final double finalWaveSpawnTime;
     protected final ArrayList<Double> waveSpawnTimes;
-    protected final ArrayList<FinalWaveZombie> finalWaveZombies;
-    protected final ArrayList<Zombie> zombies;
+    protected ArrayList<FinalWaveZombie> finalWaveZombies;
+    protected ArrayList<Zombie> zombies;
     protected final ArrayList<PlantCard> openedPlantCards;
 
     protected Level(int chapterNumber, int levelNumber,

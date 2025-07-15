@@ -70,8 +70,5 @@ public abstract class PlantCard {
         return plantName;
     }
 
-    abstract public Plant getPlant(double posX, int row);
-
-    abstract public void loadPlant(Plant plant);
-
+    abstract public Plant getPlant(double posX,double posY, int row,int column);
 }

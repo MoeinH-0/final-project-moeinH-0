@@ -1,10 +1,8 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.Attacker.FumeShroomController;
 import Model.Plant.Attacker.Attacker;
 import Model.Plant.Attacker.FumeShroom;
-import Model.Plant.Plant;
 
 public class FumeShroomCard extends PlantCard {
 
@@ -27,12 +25,8 @@ public class FumeShroomCard extends PlantCard {
     }
 
     @Override
-    public Attacker getPlant(double posX, int row) {
-        return new FumeShroom(posX, row);
+    public Attacker getPlant(double posX, double posY, int row, int column) {
+        return new FumeShroom(posX, row, posY, column);
     }
 
-    @Override
-    public void loadPlant(Plant plant) {
-        FumeShroomController.getFumeShroomController().addFumeShroom((FumeShroom) plant);
-    }
 }

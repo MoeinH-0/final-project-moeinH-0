@@ -1,20 +1,34 @@
 package Controller.Plant.Attacker;
 
+import Controller.Game.GameController;
+import Controller.Plant.PlantController;
 import Model.Plant.Attacker.ScaredyShroom;
+import Model.Plant.Plant;
+import Model.Zombie.Zombie;
 
-public class ScaredyShroomController {
+import java.util.ArrayList;
 
-    private static ScaredyShroomController instance;
+public class ScaredyShroomController extends PlantController {
 
-    private ScaredyShroomController() {}
+    private final Plant plant;
+    private ArrayList<Zombie> zombies;
 
-    public static ScaredyShroomController getScaredyShroomController() {
-        if (instance == null) {
-            instance = new ScaredyShroomController();
-        }
-        return instance;
+    public ScaredyShroomController(ScaredyShroom plant) {
+        super(plant);
+        this.plant = plant;
     }
 
-    public void addScaredyShroom(ScaredyShroom scaredyShroom) {
+
+    @Override
+    public void activePlant() {
+        getZombies();
     }
+
+    private void getZombies(){
+        zombies = GameController.
+                getGameController().
+                getCurrentZombies(plant.getRow());
+    }
+
+
 }

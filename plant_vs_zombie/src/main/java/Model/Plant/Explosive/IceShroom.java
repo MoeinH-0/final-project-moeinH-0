@@ -1,6 +1,7 @@
 package Model.Plant.Explosive;
 
 import Controller.Other.ImageController;
+import Controller.Plant.Explosive.IceShroomController;
 import Model.Plant.Plant;
 import javafx.scene.image.Image;
 
@@ -10,10 +11,10 @@ public class IceShroom extends Plant {
     private final Image frozenImage;
     private final Image sleepImage;
 
-    public IceShroom(double posX, int row) {
+    public IceShroom(double posX, int row, double posY, int column) {
         super(false,75,
                 ImageController.getImage("/plant/ice-shroom/IceShroom.gif"),
-                1000,posX, row);
+                1000,posX, row, posY, column);
 
         explosionRadius = 20;
         frozenImage = ImageController.getImage("/plant/ice-shroom/Snow.gif");
@@ -30,5 +31,10 @@ public class IceShroom extends Plant {
 
     public Image getSleepImage() {
         return sleepImage;
+    }
+
+    @Override
+    protected void addPlantToController() {
+        controller = new IceShroomController(this);
     }
 }

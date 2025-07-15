@@ -16,7 +16,7 @@ public class NormalZombie extends Zombie {
 
     public NormalZombie(int health, int row, double spawnTime) {
 
-        super(health, .2, 100, 1.3, row, spawnTime);
+        super(health, .15, 100, 1.3, row, spawnTime);
         addZombieToController();
 
         zombieImage =

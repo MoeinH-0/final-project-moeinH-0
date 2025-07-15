@@ -1,5 +1,6 @@
 package Model.Plant;
 
+import Controller.Plant.PlantController;
 import javafx.scene.image.Image;
 
 public abstract class Plant {
@@ -10,16 +11,25 @@ public abstract class Plant {
     private int health;
     private final double posX;
     private final int row;
+    private final double posY;
+    private final int column;
+    protected PlantController controller;
 
     public Plant(boolean isUsableInDay, int sunCost, Image palntImage,
-                 int health,double posX,int row) {
+                 int health, double posX, int row,double posY,int column) {
         this.isUsableInDay = isUsableInDay;
         this.sunCost = sunCost;
         this.palntImage = palntImage;
         this.health = health;
         this.posX = posX;
         this.row = row;
+        this.posY = posY;
+        this.column = column;
+
+        addPlantToController();
     }
+
+    protected abstract void addPlantToController();
 
     public boolean isUsableInDay() {
         return isUsableInDay;
@@ -33,12 +43,24 @@ public abstract class Plant {
         return palntImage;
     }
 
+    public PlantController getController() {
+        return controller;
+    }
+
     public double getPosX() {
         return posX;
     }
 
     public int getRow() {
         return row;
+    }
+
+    public double getPosY() {
+        return posY;
+    }
+
+    public int getColumn() {
+        return column;
     }
 
     public synchronized int getHealth() {

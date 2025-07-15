@@ -11,7 +11,9 @@ public abstract class Zombie {
     private final int damage;
     private final double attackCooldown;
     private final double spawnTime;
-    public ZombieController controller;
+    protected ZombieController controller;
+    private final double[] initialYPos;
+
 
     public Zombie(int health, double speed, int damage,
                   double attackCooldown, int row, double spawnTime) {
@@ -21,6 +23,11 @@ public abstract class Zombie {
         this.attackCooldown = attackCooldown;
         this.row = row;
         this.spawnTime = spawnTime;
+
+        initialYPos = new double[]{45,180,335,450,610};
+        xPosition = 1460.0;
+
+        addZombieToController();
     }
 
     abstract void addZombieToController();
@@ -41,6 +48,10 @@ public abstract class Zombie {
         return attackCooldown;
     }
 
+    public ZombieController getController() {
+        return controller;
+    }
+
     public double getXPosition() {
         return xPosition;
     }
@@ -59,6 +70,10 @@ public abstract class Zombie {
 
     public double getSpawnTime() {
         return spawnTime;
+    }
+
+    public double[] getInitialYPos() {
+        return initialYPos;
     }
 
 }

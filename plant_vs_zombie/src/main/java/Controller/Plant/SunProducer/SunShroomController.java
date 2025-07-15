@@ -1,20 +1,16 @@
 package Controller.Plant.SunProducer;
 
+import Controller.Plant.PlantController;
 import Model.Plant.SunProducer.SunShroom;
 
-public class SunShroomController {
+public class SunShroomController extends PlantController {
 
-    private static SunShroomController instance;
-
-    private SunShroomController() {}
-
-    public static SunShroomController getSunShroomController() {
-        if (instance == null) {
-            instance = new SunShroomController();
-        }
-        return instance;
+    public SunShroomController(SunShroom plant) {
+        super(plant);
     }
 
-    public void addSunShroom(SunShroom sunShroom) {
+    @Override
+    public void activePlant() {
+
     }
 }

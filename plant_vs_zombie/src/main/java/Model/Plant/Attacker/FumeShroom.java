@@ -1,19 +1,20 @@
 package Model.Plant.Attacker;
 
 import Controller.Other.ImageController;
+import Controller.Plant.Attacker.FumeShroomController;
 import javafx.scene.image.Image;
 
-public class FumeShroom extends Attacker{
+public class FumeShroom extends Attacker {
 
     private final Image attackImage;
     private final Image sleepImage;
 
-    public FumeShroom(double posX, int row) {
+    public FumeShroom(double posX, int row, double posY, int column) {
         super(false, 75, 300,
                 ImageController.getImage("/plant/fume-shroom/FumeShroom.gif"),
                 ImageController.getImage("/bullet/Fume Shroom/bullet.gif"),
                 ImageController.getImage("/map/common/blank.png"),
-                20, 1.4, 4, 4, posX, row);
+                20, 1.4, 4, 4, posX, row, posY, column);
 
         this.attackImage =
                 ImageController.getImage("/plant/fume-shroom/FumeShroomAttack.gif");
@@ -28,5 +29,10 @@ public class FumeShroom extends Attacker{
 
     public Image getSleepImage() {
         return sleepImage;
+    }
+
+    @Override
+    protected void addPlantToController() {
+        controller = new FumeShroomController(this);
     }
 }

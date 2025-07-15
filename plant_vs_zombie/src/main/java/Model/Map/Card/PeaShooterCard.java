@@ -1,7 +1,6 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.Attacker.PeashooterController;
 import Model.Plant.*;
 import Model.Plant.Attacker.Peashooter;
 
@@ -26,12 +25,7 @@ public class PeaShooterCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new Peashooter(posX, row);
-    }
-
-    @Override
-    public void loadPlant(Plant plant) {
-        PeashooterController.getPeashooterController().addPeashooter((Peashooter) plant);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new Peashooter(posX, row, posY, column);
     }
 }

@@ -1,7 +1,6 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.Explosive.CherryBombController;
 import Model.Plant.*;
 import Model.Plant.Explosive.CherryBomb;
 
@@ -26,12 +25,7 @@ public class CherryBombCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new CherryBomb(posX, row);
-    }
-
-    @Override
-    public void loadPlant(Plant plant) {
-        CherryBombController.getCherryBombController().addCherryBomb((CherryBomb) plant);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new CherryBomb(posX, row, posY, column);
     }
 }

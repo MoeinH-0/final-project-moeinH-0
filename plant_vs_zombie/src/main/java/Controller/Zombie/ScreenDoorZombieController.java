@@ -19,6 +19,16 @@ public class ScreenDoorZombieController extends ZombieController{
     }
 
     @Override
+    protected void changeZombieImage() {
+
+    }
+
+    @Override
+    protected void attackPlants() {
+
+    }
+
+    @Override
     protected void setPlantsInRow() {
         plants =
                 GameController.getGameController().

@@ -1,7 +1,6 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.Attacker.RepeaterController;
 import Model.Plant.Attacker.Repeater;
 import Model.Plant.Plant;
 
@@ -26,12 +25,8 @@ public class RepeaterCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new Repeater(posX, row);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new Repeater(posX, row, posY, column);
     }
 
-    @Override
-    public void loadPlant(Plant plant) {
-        RepeaterController.getRepeaterController().addRepeater((Repeater) plant);
-    }
 }

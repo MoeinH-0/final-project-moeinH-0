@@ -11,14 +11,12 @@ import Model.Zombie.Zombie;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Random;
 
 public class GameController {
 
@@ -60,7 +58,7 @@ public class GameController {
         isGameRunning = true;
         currentZombies = new ArrayList<>();
         currentPlants = new ArrayList<>();
-        for (int i = 0; i < 5; i++){
+        for (int i = 0; i < 5; i++) {
             currentZombies.add(new ArrayList<>());
             currentPlants.add(new ArrayList<>());
         }
@@ -110,10 +108,11 @@ public class GameController {
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
-                    zombie.loadZombie();
+                    zombie.getController().activeZombie();
                     currentZombies.get(zombie.getRow()).add(zombie);
                 }).start();
             }
+            endGame();
         }).start();
     }
 
@@ -144,6 +143,19 @@ public class GameController {
 
     }
 
+    private void endGame() {
+        new Thread(() -> {
+            try {
+                while (isGameRunning) {
+                    if (currentZombies.isEmpty())
+                        endGame(true);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
+    }
+
     private void initMapTileEvents() {
         for (int i = 0; i < 5; i++)
             for (int j = 0; j < 9; j++) {
@@ -168,12 +180,11 @@ public class GameController {
                     followingPlantImage.setVisible(false);
                     cardImageViews.get(currentCards.indexOf(selectedCard)).
                             setImage(selectedCard.getCardImage());
-                    int posX = finalJ * 121 + 400;
-                    if (finalI == 2)
-                        posX += 13;
-                    Plant plant = selectedCard.getPlant(posX, finalI);
+
+                    Plant plant = selectedCard.getPlant(tileImage.getLayoutX(),
+                            tileImage.getLayoutY(), finalI ,finalJ);
                     tileImage.setImage(plant.getPalntImage());
-                    selectedCard.loadPlant(plant);
+                    plant.getController().activePlant();
                     currentPlants.get(finalI).add(plant);
                     setSunAmount(getSunAmount() - plant.getSunCost());
                     selectedCard = null;
@@ -208,7 +219,17 @@ public class GameController {
     }
 
 
-    public void setTileEmpty(double posX, int row) {
+    public void setTileEmpty(int row, int column) {
+        mapData[row][column] = "empty";
+        ImageView tileImage = mapImages[row][column];
+        tileImage.setImage(null);
+        for (int i = 0; i < currentPlants.get(row).size(); i++) {
+            Plant plant = currentPlants.get(row).get(i);
+            if (plant.getRow() == row && plant.getColumn() == column) {
+                currentPlants.get(row).remove(i);
+                break;
+            }
+        }
 
     }
 
@@ -262,6 +283,6 @@ public class GameController {
     }
 
     public ArrayList<Plant> getCurrentPlants(int row) {
-
+        return currentPlants.get(row);
     }
 }

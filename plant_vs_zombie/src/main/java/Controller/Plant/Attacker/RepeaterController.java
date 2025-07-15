@@ -1,21 +1,33 @@
 package Controller.Plant.Attacker;
 
+import Controller.Game.GameController;
+import Controller.Plant.PlantController;
 import Model.Plant.Attacker.Repeater;
+import Model.Plant.Plant;
+import Model.Zombie.Zombie;
 
-public class RepeaterController {
+import java.util.ArrayList;
 
-    private static RepeaterController instance;
+public class RepeaterController extends PlantController {
 
-    private RepeaterController() {
+    private final Plant plant;
+    private ArrayList<Zombie> zombies;
+
+    public RepeaterController(Repeater plant) {
+        super(plant);
+        this.plant = plant;
     }
 
-    public static RepeaterController getRepeaterController() {
-        if (instance == null) {
-            instance = new RepeaterController();
-        }
-        return instance;
+
+    @Override
+    public void activePlant() {
+        getZombies();
     }
 
-    public void addRepeater(Repeater repeater) {
+    private void getZombies(){
+        zombies = GameController.
+                getGameController().
+                getCurrentZombies(plant.getRow());
     }
+
 }

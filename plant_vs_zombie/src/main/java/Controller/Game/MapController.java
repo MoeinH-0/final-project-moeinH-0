@@ -12,6 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 
+import java.awt.*;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -52,10 +53,12 @@ public class MapController {
         backGround.toBack();
         initLawnMowers();
 
+        GameController.getGameController().setSunAmount(500);
+
         cards = DataBase.getDataBase().getCurrentPlayer().getOwnedCards();
-        if (cards.size() <= 8){
+        if (cards.size() <= 8) {
             cardImageViews = new ArrayList<>();
-            for (PlantCard card : cards){
+            for (PlantCard card : cards) {
                 ImageView imageView = new ImageView(card.getCardImage());
                 imageView.setFitWidth(67);
                 imageView.setFitHeight(97);
@@ -68,17 +71,33 @@ public class MapController {
         return new ArrayList<>();
     }
 
-    public ArrayList<PlantCard> chooseCards(){
+    public ArrayList<PlantCard> chooseCards() {
         return new ArrayList<>();
     }
 
     public void endGame(boolean isWinner) {
         cardBar.getChildren().clear();
-        ImageView imageView;
-        
-        if (isWinner)
-        else
-            anchorPane.getChildren().addAll()
+        ImageView imageView = new ImageView();
+        imageView.setPreserveRatio(true);
+
+        if (isWinner) {
+            imageView.setImage(mapInfo.getWinImage());
+            imageView.setFitWidth(150);
+            imageView.setFitHeight(150);
+        } else {
+            imageView.setImage(mapInfo.getLostScreen());
+            imageView.setFitWidth(500);
+            imageView.setFitHeight(500);
+        }
+        anchorPane.getChildren().addAll(imageView);
+
+        try {
+            Thread.sleep(4000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        anchorPane.getChildren().remove(imageView);
     }
 
     private void initLawnMowers() {
@@ -110,15 +129,31 @@ public class MapController {
     }
 
 
-    protected void progressBarHandle(){
+    protected void progressBarHandle() {
+//        ImageView emptyBar =
+//                new ImageView(ImageController.getImage("/map/common/FlagMeterEmpty.png"));
+//        ImageView fullBar =
+//                new ImageView(ImageController.getImage("/map/common/FlagMeterFull.png"));
+//
+//        emptyBar.setFitWidth(250);
+//        emptyBar.setFitHeight(40);
+//        fullBar.setFitWidth(250);
+//        fullBar.setFitHeight(40);
+//
+//        emptyBar.setLayoutX(1300);
+//        emptyBar.setLayoutY(850);
+//        fullBar.setLayoutX(1300);
+//        fullBar.setLayoutY(850);
+//
+//        anchorPane.getChildren().addAll(emptyBar, fullBar);
+//        Rectangle rectangle =
+    }
+
+    protected void showWaves() {
 
     }
 
-    protected void showWaves(){
-
-    }
-
-    protected void showFinalWave(){
+    protected void showFinalWave() {
 
     }
 

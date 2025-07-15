@@ -1,20 +1,17 @@
 package Controller.Plant.Explosive;
 
+import Controller.Plant.PlantController;
 import Model.Plant.Explosive.DoomShroom;
 
-public class DoomShroomController {
+public class DoomShroomController extends PlantController {
 
-    private static DoomShroomController instance;
 
-    private DoomShroomController() {}
-
-    public static DoomShroomController getDoomShroomController() {
-        if (instance == null) {
-            instance = new DoomShroomController();
-        }
-        return instance;
+    public DoomShroomController(DoomShroom plant) {
+        super(plant);
     }
 
-    public void addDoomShroom(DoomShroom doomShroom) {
+    @Override
+    public void activePlant() {
+
     }
 }

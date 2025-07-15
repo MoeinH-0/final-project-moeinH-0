@@ -1,7 +1,6 @@
 package Model.Map.Card;
 
 import Controller.Other.ImageController;
-import Controller.Plant.SunProducer.SunShroomController;
 import Model.Plant.Plant;
 import Model.Plant.SunProducer.SunShroom;
 
@@ -26,12 +25,7 @@ public class SunShroomCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new SunShroom(posX, row);
-    }
-
-    @Override
-    public void loadPlant(Plant plant) {
-        SunShroomController.getSunShroomController().addSunShroom((SunShroom) plant);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new SunShroom(posX, row, posY, column);
     }
 }

@@ -13,15 +13,18 @@ public abstract class SunProducer extends Plant {
 
 
     public SunProducer(boolean isUsableInDay, int sunCost, Image palntImage,
-                       int health, int sunGenerateTime, int sunGenerateAmount,double posX, int row) {
+                       int health, int sunGenerateTime, int sunGenerateAmount,
+                       double posX, int row,double posY,int column) {
 
-        super(isUsableInDay, sunCost, palntImage, health, posX, row);
+        super(isUsableInDay, sunCost, palntImage, health, posX, row, posY, column);
 
         this.sunGenerateTime = sunGenerateTime;
         this.sunGenerateAmount = sunGenerateAmount;
 
         sunImage = ImageController.getImage("/map/common/Sun.gif");
     }
+
+
 
     public int getSunGenerateTime() {
         return sunGenerateTime;

@@ -1,20 +1,17 @@
 package Controller.Plant.SunProducer;
 
+import Controller.Plant.PlantController;
 import Model.Plant.SunProducer.Sunflower;
 
-public class SunflowerController {
+public class SunflowerController extends PlantController {
 
-    private static SunflowerController instance;
 
-    private SunflowerController() {}
-
-    public static SunflowerController getSunflowerController() {
-        if (instance == null) {
-            instance = new SunflowerController();
-        }
-        return instance;
+    public SunflowerController(Sunflower plant) {
+        super(plant);
     }
 
-    public void addSunflower(Sunflower sunflower) {
+    @Override
+    public void activePlant() {
+
     }
 }

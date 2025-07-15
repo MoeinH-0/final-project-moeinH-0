@@ -3,7 +3,6 @@ package Model.Map.Card;
 import Controller.Other.ImageController;
 import Model.Plant.Defensive.WallNut;
 import Model.Plant.Plant;
-import Controller.Plant.Defensive.WallNutController;
 
 public class WallNutCard extends PlantCard {
 
@@ -26,12 +25,7 @@ public class WallNutCard extends PlantCard {
     }
 
     @Override
-    public Plant getPlant(double posX, int row) {
-        return new WallNut(posX, row);
-    }
-
-    @Override
-    public void loadPlant(Plant plant) {
-        WallNutController.getWallNutController().addWallNut((WallNut) plant);
+    public Plant getPlant(double posX, double posY, int row, int column) {
+        return new WallNut(posX, row, posY, column);
     }
 }

@@ -1,22 +1,32 @@
 package Controller.Plant.Attacker;
 
+import Controller.Game.GameController;
+import Controller.Plant.PlantController;
 import Model.Plant.Attacker.SnowPea;
+import Model.Plant.Plant;
+import Model.Zombie.Zombie;
 
-public class SnowPeaController {
+import java.util.ArrayList;
 
-    private static SnowPeaController instance;
+public class SnowPeaController extends PlantController {
 
-    public static SnowPeaController getSnowPeaController() {
-        if (instance == null) {
-            instance = new SnowPeaController();
-        }
-        return instance;
+    private final Plant plant;
+    private ArrayList<Zombie> zombies;
+
+    public SnowPeaController(SnowPea plant) {
+        super(plant);
+        this.plant = plant;
     }
 
-    private SnowPeaController() {
+
+    @Override
+    public void activePlant() {
+        getZombies();
     }
 
-    public void addSnowPea(SnowPea snowPea) {
-
+    private void getZombies(){
+        zombies = GameController.
+                getGameController().
+                getCurrentZombies(plant.getRow());
     }
 }

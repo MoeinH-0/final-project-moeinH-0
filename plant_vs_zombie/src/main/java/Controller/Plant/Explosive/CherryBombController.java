@@ -1,21 +1,17 @@
 package Controller.Plant.Explosive;
 
+import Controller.Plant.PlantController;
 import Model.Plant.Explosive.CherryBomb;
 
-public class CherryBombController {
+public class CherryBombController extends PlantController {
 
-    private static CherryBombController instance;
 
-    private CherryBombController() {
+    public CherryBombController(CherryBomb plant) {
+        super(plant);
     }
 
-    public static CherryBombController getCherryBombController() {
-        if (instance == null) {
-            instance = new CherryBombController();
-        }
-        return instance;
-    }
+    @Override
+    public void activePlant() {
 
-    public void addCherryBomb(CherryBomb cherryBomb) {
     }
 }

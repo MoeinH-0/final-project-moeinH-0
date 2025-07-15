@@ -1,16 +1,19 @@
 package Model.Level.Day;
 
 import Model.Level.Level;
+import Model.Zombie.FlagZombie;
+import Model.Zombie.NormalZombie;
 import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Level1Day extends Level {
 
     private static Level1Day instance;
 
     private Level1Day() {
-        super(1, 1,1,
+        super(1, 1,60,
                 new ArrayList<>());
     }
 
@@ -39,16 +42,31 @@ public class Level1Day extends Level {
 
     @Override
     protected void initFinalWaveZombies() {
-
     }
 
     @Override
     protected void initWaveSpawnTimes() {
-
+        waveSpawnTimes.add(56.0);
     }
 
     @Override
     protected void initZombies() {
+        zombies = new ArrayList<>();
+        Random random = new Random();
+//        zombies.add(new NormalZombie(random.nextInt(5),15));
+//        zombies.add(new NormalZombie(random.nextInt(5),23));
+//        zombies.add(new NormalZombie(random.nextInt(5),35));
+//        zombies.add(new NormalZombie(2,42.5));
+//        zombies.add(new NormalZombie(4,43));
+//        zombies.add(new NormalZombie(random.nextInt(5),58));
+//        zombies.add(new FlagZombie(3,62));
+//        zombies.add(new NormalZombie(3,63));
+//        zombies.add(new NormalZombie(4,66));
+//        zombies.add(new NormalZombie(0,66));
+//        zombies.add(new NormalZombie(1,66));
+
+        zombies.add(new NormalZombie(1, 0));
+        zombies.add(new NormalZombie(1, 5));
 
     }
 }

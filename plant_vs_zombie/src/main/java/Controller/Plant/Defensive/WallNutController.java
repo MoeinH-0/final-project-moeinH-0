@@ -1,21 +1,16 @@
 package Controller.Plant.Defensive;
 
+import Controller.Plant.PlantController;
 import Model.Plant.Defensive.WallNut;
 
-public class WallNutController {
+public class WallNutController extends PlantController {
 
-    private static WallNutController instance;
-
-    private WallNutController() {}
-
-    public static WallNutController getWallNutController() {
-        if (instance == null) {
-            instance = new WallNutController();
-        }
-        return instance;
+    public WallNutController(WallNut plant) {
+        super(plant);
     }
 
-    public void addWallNut(WallNut wallNut) {
+    @Override
+    public void activePlant() {
 
     }
 }

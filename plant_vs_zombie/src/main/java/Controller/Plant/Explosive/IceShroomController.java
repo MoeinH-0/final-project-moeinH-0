@@ -1,20 +1,17 @@
 package Controller.Plant.Explosive;
 
+import Controller.Plant.PlantController;
 import Model.Plant.Explosive.IceShroom;
 
-public class IceShroomController {
-    private static IceShroomController instance;
+public class IceShroomController extends PlantController {
 
-    private IceShroomController() {
+
+    public IceShroomController(IceShroom plant) {
+        super(plant);
     }
 
-    public static IceShroomController getIceShroomController() {
-        if (instance == null) {
-            instance = new IceShroomController();
-        }
-        return instance;
-    }
+    @Override
+    public void activePlant() {
 
-    public void addIceShroom(IceShroom iceShroom) {
     }
 }

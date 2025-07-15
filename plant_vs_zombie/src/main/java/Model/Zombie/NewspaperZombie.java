@@ -21,8 +21,8 @@ public class NewspaperZombie extends Zombie {
 
     public NewspaperZombie(int row, double spawnTime) {
 
-        super(180, .2, 100, 1.3, row, spawnTime);
-        this.secondSpeed = .5;
+        super(180, .15, 100, 1.3, row, spawnTime);
+        this.secondSpeed = .35;
         addZombieToController();
 
         dieImage =

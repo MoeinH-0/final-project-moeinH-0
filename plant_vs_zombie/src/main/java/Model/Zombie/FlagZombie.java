@@ -14,6 +14,7 @@ public class FlagZombie extends NormalZombie{
     public FlagZombie(int row, double spawnTime) {
 
         super(row, spawnTime);
+        addZombieToController();
 
         flagZombieImage =
                 ImageController.getImage("/zombie/Flag Zombie/FlagZombie.gif");

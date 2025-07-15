@@ -1,6 +1,7 @@
 package Model.Plant.SunProducer;
 
 import Controller.Other.ImageController;
+import Controller.Plant.SunProducer.SunShroomController;
 import javafx.scene.image.Image;
 
 public class SunShroom extends SunProducer{
@@ -11,10 +12,10 @@ public class SunShroom extends SunProducer{
     private final Image growImage;
     private final Image sleepImage;
 
-    public SunShroom(double posX, int row) {
+    public SunShroom(double posX, int row, double posY, int column) {
         super(false, 25,
                 ImageController.getImage("/plant/sun-shroom/SunShroom.gif"),
-                300, 13, 30, posX, row);
+                300, 13, 30, posX, row, posY, column);
 
         firstSunGenerateTime = 15;
         sunAmountAfterGrow = 50;
@@ -41,5 +42,10 @@ public class SunShroom extends SunProducer{
 
     public Image getSleepImage() {
         return sleepImage;
+    }
+
+    @Override
+    protected void addPlantToController() {
+        controller = new SunShroomController(this);
     }
 }
