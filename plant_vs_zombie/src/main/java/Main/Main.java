@@ -59,8 +59,17 @@ public class Main extends Application {
 
         DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","",1));
         DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(0));
-//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
-
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(2));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(3));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(4));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(5));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(6));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(7));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(8));
+        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(9));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(10));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(11));
         try {
             GameController.getGameController().startGame(1,1);
         } catch (SQLException | IOException e) {

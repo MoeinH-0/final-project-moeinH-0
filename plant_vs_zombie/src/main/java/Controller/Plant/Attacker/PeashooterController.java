@@ -1,9 +1,14 @@
 package Controller.Plant.Attacker;
 
 import Controller.Game.GameController;
+import Controller.Game.SunProducer;
 import Controller.Plant.PlantController;
+import Main.Main;
+import Model.Database.DataBase;
 import Model.Plant.Attacker.Peashooter;
 import Model.Zombie.Zombie;
+import javafx.animation.Interpolator;
+import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.scene.image.ImageView;
@@ -22,45 +27,60 @@ public class PeashooterController extends PlantController {
         this.plant = plant;
     }
 
-
     @Override
     public void activePlant() {
+        setImagView();
         getZombies();
         checkZombies();
-
     }
 
     private void getZombies() {
-        zombies = GameController.
-                getGameController().
-                getCurrentZombies(plant.getRow());
+        zombies = gameController.getCurrentZombies(plant.getRow());
     }
 
     private void shoot(Zombie zombie) {
         Platform.runLater(() -> {
             ImageView pea = new ImageView(plant.getPeaImage());
+            pea.setFitWidth(35);
+            pea.setFitHeight(35);
+            pea.setPreserveRatio(true);
+
+            gameController.
+                    getAnchorPane().getChildren().add(pea);
+
             TranslateTransition transition =
                     new TranslateTransition(Duration.seconds
-                            ((zombie.getXPosition()- plant.getPosX() - 73)/(plant.getPeaSpeed() * 121)),pea);
+                            (Math.abs(zombie.getXPosition() - plant.getPosX()) / 700), pea);
 
             transition.setFromX(plant.getPosX() + 73);
-            transition.setFromY(pla);
-            transition.setToX(0);
-            transition.setToY();
+            transition.setFromY(plant.getPosY() + 7);
+            transition.setToX(zombie.getXPosition() + 80);
+            transition.setToY(plant.getPosY() + 7);
+            transition.setInterpolator(Interpolator.LINEAR);
 
-            transition.setOnFinished(event -> {});
+            transition.setOnFinished(event -> {
+                pea.setFitWidth(50);
+                pea.setFitHeight(50);
+                pea.setImage(plant.getPeaExplosionImage());
 
+                PauseTransition pause = new PauseTransition(Duration.seconds(.10));
+                pause.setOnFinished(e2 -> {
+                    gameController.getAnchorPane().getChildren().remove(pea);
+                    zombie.getController().takeDamage(plant.getDamage());
+                });
+                pause.play();
+            });
+            transition.setCycleCount(1);
             transition.play();
+            zombie.getController().predictDamage(plant.getDamage());
         });
     }
 
     private void checkZombies() {
         new Thread(() -> {
-            while (GameController.getGameController().
-                    isGameRunning() && !isPlantDead) {
-
+            while (gameController.isGameRunning() && !isPlantDead) {
                 try {
-                    Thread.sleep(1000);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -68,15 +88,24 @@ public class PeashooterController extends PlantController {
                 if (zombies.isEmpty())
                     continue;
 
-                zombies.sort(Comparator.comparing(Zombie::getXPosition).reversed());
-                if (zombies.getFirst().getXPosition() < plant.getRange() * 121)
-                    shoot(zombies.getFirst());
+                zombies.sort(Comparator.comparing(Zombie::getXPosition));
+
+                for (int i = 0; i < zombies.size(); i++) {
+                    if (zombies.getFirst().getXPosition() >
+                            plant.getRange() * 121 + plant.getPosX())
+                        break;
+                    if (zombies.get(i).getPredictedHealth() > 0){
+                        shoot(zombies.get(i));
+                        break;
+                    }
+                }
 
                 try {
-                    Thread.sleep((long)( plant.getFireRate() * 1000 - 1000));
+                    Thread.sleep((long) (plant.getFireRate() * 1000 - 100));
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
+
             }
         }).start();
     }

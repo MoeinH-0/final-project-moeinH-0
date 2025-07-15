@@ -73,12 +73,16 @@ public abstract class ZombieController {
 
     }
 
-    public void takeDamage(int amount){
+    public synchronized void takeDamage(int amount){
         zombie.setHealth(zombie.getHealth() - amount);
         changeZombieImage();
         if (zombie.getHealth() <= 0)
             removeZombie();
 
+    }
+
+    public synchronized void predictDamage(int amount){
+        zombie.setPredictedHealth(zombie.getPredictedHealth() - amount);
     }
 
     public void removeZombie(){
@@ -93,7 +97,7 @@ public abstract class ZombieController {
         new Thread(() -> {
             while (!isZombieDead) {
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(50);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

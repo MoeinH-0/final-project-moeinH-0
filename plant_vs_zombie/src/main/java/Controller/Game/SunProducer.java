@@ -82,6 +82,7 @@ public class SunProducer {
                             transition1.setToY(50);
                             transition1.setInterpolator(Interpolator.LINEAR);
                             transition1.play();
+
                             transition1.setOnFinished(event2 -> {
                                 anchorPane.getChildren().remove(sun);
                                 gameController.setSunAmount(gameController.getSunAmount() + 50);

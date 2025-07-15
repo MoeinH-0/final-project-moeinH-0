@@ -109,6 +109,11 @@ public class GameController {
                         throw new RuntimeException(e);
                     }
                     zombie.getController().activeZombie();
+                    try {
+                        Thread.sleep(4000);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
                     currentZombies.get(zombie.getRow()).add(zombie);
                 }).start();
             }
@@ -182,7 +187,7 @@ public class GameController {
                             setImage(selectedCard.getCardImage());
 
                     Plant plant = selectedCard.getPlant(tileImage.getLayoutX(),
-                            tileImage.getLayoutY(), finalI ,finalJ);
+                            tileImage.getLayoutY(), finalI, finalJ);
                     tileImage.setImage(plant.getPalntImage());
                     plant.getController().activePlant();
                     currentPlants.get(finalI).add(plant);
@@ -219,10 +224,14 @@ public class GameController {
     }
 
 
-    public void setTileEmpty(int row, int column) {
+    public void removePlant(int row, int column) {
         mapData[row][column] = "empty";
         ImageView tileImage = mapImages[row][column];
         tileImage.setImage(null);
+        tileImage.setLayoutX(column * 121 + 400);
+        tileImage.setLayoutY(row * 144 + 138);
+        if (row == 2)
+            tileImage.setLayoutY(tileImage.getLayoutY() + 13);
         for (int i = 0; i < currentPlants.get(row).size(); i++) {
             Plant plant = currentPlants.get(row).get(i);
             if (plant.getRow() == row && plant.getColumn() == column) {
@@ -230,7 +239,6 @@ public class GameController {
                 break;
             }
         }
-
     }
 
     private void initFinalWaveZombies() {
@@ -284,5 +292,9 @@ public class GameController {
 
     public ArrayList<Plant> getCurrentPlants(int row) {
         return currentPlants.get(row);
+    }
+
+    public ImageView getPlantImageView(int row, int column) {
+        return mapImages[row][column];
     }
 }
