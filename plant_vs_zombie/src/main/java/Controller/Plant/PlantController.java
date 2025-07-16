@@ -1,6 +1,7 @@
 package Controller.Plant;
 
 import Controller.Game.GameController;
+import Model.Map.Card.PlantCard;
 import Model.Plant.Plant;
 import javafx.scene.image.ImageView;
 
@@ -10,7 +11,6 @@ public abstract class PlantController {
     protected ImageView plantImageView;
     private final Plant plant;
     protected final GameController gameController;
-
 
     protected PlantController(Plant plant) {
         this.plant = plant;

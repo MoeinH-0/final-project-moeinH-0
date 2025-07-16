@@ -38,6 +38,40 @@ public class PeashooterController extends PlantController {
         zombies = gameController.getCurrentZombies(plant.getRow());
     }
 
+    private void checkZombies() {
+        new Thread(() -> {
+            while (gameController.isGameRunning() && !isPlantDead) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
+                if (zombies.isEmpty())
+                    continue;
+
+                zombies.sort(Comparator.comparing(Zombie::getXPosition));
+
+                for (int i = 0; i < zombies.size(); i++) {
+                    if (zombies.getFirst().getXPosition() >
+                            plant.getRange() * 121 + plant.getPosX())
+                        break;
+                    if (zombies.get(i).getPredictedHealth() > 0){
+                        shoot(zombies.get(i));
+                        break;
+                    }
+                }
+
+                try {
+                    Thread.sleep((long) (plant.getFireRate() * 1000 - 100));
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
+            }
+        }).start();
+    }
+
     private void shoot(Zombie zombie) {
         Platform.runLater(() -> {
             ImageView pea = new ImageView(plant.getPeaImage());
@@ -74,39 +108,5 @@ public class PeashooterController extends PlantController {
             transition.play();
             zombie.getController().predictDamage(plant.getDamage());
         });
-    }
-
-    private void checkZombies() {
-        new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-
-                if (zombies.isEmpty())
-                    continue;
-
-                zombies.sort(Comparator.comparing(Zombie::getXPosition));
-
-                for (int i = 0; i < zombies.size(); i++) {
-                    if (zombies.getFirst().getXPosition() >
-                            plant.getRange() * 121 + plant.getPosX())
-                        break;
-                    if (zombies.get(i).getPredictedHealth() > 0){
-                        shoot(zombies.get(i));
-                        break;
-                    }
-                }
-
-                try {
-                    Thread.sleep((long) (plant.getFireRate() * 1000 - 100));
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-
-            }
-        }).start();
     }
 }

@@ -13,7 +13,7 @@ public class PuffShroom extends Attacker{
                 ImageController.getImage("/plant/puff-shroom/PuffShroom.gif"),
                 ImageController.getImage("/bullet/Shroom/PuffShroom.png"),
                 ImageController.getImage("/bullet/Shroom/BulletMushRoomExplode.gif"),
-                20, 1.5, 3, 2, posX, row,posY, column);
+                20, 1.5, 2.5, 2, posX, row,posY, column);
 
         this.sleepImage = ImageController.getImage("/plant/puff-shroom/PuffShroomSleep.gif");
     }

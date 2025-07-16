@@ -70,5 +70,22 @@ public abstract class PlantCard {
         return plantName;
     }
 
+
+    public double getImageOffsetX() {
+        return 0;
+    }
+
+    public double getImageOffsetY() {
+        return 0;
+    }
+
+    public double getImageWidthOffset() {
+        return 0;
+    }
+
+    public double getImageHeightOffset() {
+        return 0;
+    }
+
     abstract public Plant getPlant(double posX,double posY, int row,int column);
 }

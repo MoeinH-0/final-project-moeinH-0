@@ -196,13 +196,31 @@ public class GameController {
                 });
 
                 tileImage.setOnMouseEntered(event -> {
-                    if (mapData[finalI][finalJ].equals("empty") && selectedCard != null)
+                    if (mapData[finalI][finalJ].equals("empty") && selectedCard != null){
+                        tileImage.setLayoutX
+                                (tileImage.getLayoutX() + selectedCard.getImageOffsetX());
+                        tileImage.setLayoutY
+                                (tileImage.getLayoutY() + selectedCard.getImageOffsetY());
+                        tileImage.setFitHeight
+                                (tileImage.getFitHeight() + selectedCard.getImageHeightOffset());
+                        tileImage.setFitWidth
+                                (tileImage.getFitWidth() + selectedCard.getImageWidthOffset());
                         tileImage.setImage(selectedCard.getTransparentPlantImage());
+                    }
                 });
 
                 tileImage.setOnMouseExited(event -> {
-                    if (mapData[finalI][finalJ].equals("empty") && selectedCard != null)
+                    if (mapData[finalI][finalJ].equals("empty") && selectedCard != null){
                         tileImage.setImage(null);
+                        tileImage.setLayoutX
+                                (tileImage.getLayoutX() - selectedCard.getImageOffsetX());
+                        tileImage.setLayoutY
+                                (tileImage.getLayoutY() - selectedCard.getImageOffsetY());
+                        tileImage.setFitHeight
+                                (tileImage.getFitHeight() - selectedCard.getImageHeightOffset());
+                        tileImage.setFitWidth
+                                (tileImage.getFitWidth() - selectedCard.getImageWidthOffset());
+                    }
                 });
             }
     }

@@ -29,4 +29,13 @@ public class PuffShroomCard extends PlantCard {
         return new PuffShroom(posX, row, posY, column);
     }
 
+    @Override
+    public double getImageOffsetX() {
+        return +30;
+    }
+
+    @Override
+    public double getImageOffsetY() {
+        return -30;
+    }
 }
