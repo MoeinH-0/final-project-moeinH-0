@@ -15,12 +15,12 @@ public class WallNut extends Plant {
     public WallNut(double posX, int row, double posY, int column) {
         super(true, 50,
                 ImageController.getImage("/plant/wall-nut/walnut_full_life.gif"),
-                4000, posX, row, posY, row);
+                4000, posX, row, posY, column);
 
         this.crackedImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked1.gif");
         this.brokenImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked2.gif");
-        this.crackedHealth = 0.66;
-        this.brokenHealth = 0.33;
+        this.crackedHealth = 2600;
+        this.brokenHealth = 1300;
     }
 
     public Image getCrackedImage() {

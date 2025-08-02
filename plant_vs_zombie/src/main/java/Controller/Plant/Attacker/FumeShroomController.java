@@ -2,6 +2,7 @@ package Controller.Plant.Attacker;
 
 import Controller.Game.GameController;
 import Controller.Plant.PlantController;
+import Model.Map.Card.FumeShroomCard;
 import Model.Plant.Attacker.FumeShroom;
 import Model.Plant.Plant;
 import Model.Zombie.Zombie;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 
 public class FumeShroomController extends PlantController {
 
-    private final Plant plant;
+    private final FumeShroom plant;
     private ArrayList<Zombie> zombies;
 
     public FumeShroomController(FumeShroom plant) {

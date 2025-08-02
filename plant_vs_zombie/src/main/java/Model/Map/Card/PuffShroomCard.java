@@ -31,11 +31,11 @@ public class PuffShroomCard extends PlantCard {
 
     @Override
     public double getImageOffsetX() {
-        return +30;
+        return +20;
     }
 
     @Override
     public double getImageOffsetY() {
-        return -30;
+        return -20;
     }
 }

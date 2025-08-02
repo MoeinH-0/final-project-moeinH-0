@@ -1,10 +1,6 @@
 package Controller.Plant.Attacker;
 
-import Controller.Game.GameController;
-import Controller.Game.SunProducer;
 import Controller.Plant.PlantController;
-import Main.Main;
-import Model.Database.DataBase;
 import Model.Plant.Attacker.Peashooter;
 import Model.Zombie.Zombie;
 import javafx.animation.Interpolator;

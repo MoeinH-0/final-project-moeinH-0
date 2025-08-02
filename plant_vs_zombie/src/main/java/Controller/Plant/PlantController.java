@@ -28,7 +28,7 @@ public abstract class PlantController {
         }
     }
 
-    private void removePlant() {
+    protected void removePlant() {
         GameController.getGameController().
                 removePlant(plant.getRow(), plant.getColumn());
     }

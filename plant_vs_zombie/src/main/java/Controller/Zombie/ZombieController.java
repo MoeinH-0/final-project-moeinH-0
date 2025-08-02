@@ -81,6 +81,9 @@ public abstract class ZombieController {
 
     }
 
+    public synchronized void takeSpecialDamage(int amount){
+    }
+
     public synchronized void predictDamage(int amount){
         zombie.setPredictedHealth(zombie.getPredictedHealth() - amount);
     }

@@ -20,7 +20,7 @@ public class WallNutCard extends PlantCard {
                 ImageController.getImage("/map/card/selected/wall-nut.png"),
                 ImageController.getImage("/map/card/waiting/wall-nut2.png"),
                 ImageController.getImage("/map/plant/normal/wall_nut.png"),
-                ImageController.getImage("/map/plant/transparent/wall_nut .png"),
+                ImageController.getImage("/map/plant/transparent/wall_nut.png"),
                 50, "WallNut");
     }
 

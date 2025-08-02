@@ -32,8 +32,6 @@ public class PuffShroomController extends PlantController {
         getZombies();
         checkZombies();
 
-        plantImageView.setLayoutX(plantImageView.getLayoutX() + 50);
-        plantImageView.setLayoutY(plantImageView.getLayoutY() - 50);
     }
 
     private void getZombies() {
@@ -58,7 +56,7 @@ public class PuffShroomController extends PlantController {
                     if (zombies.getFirst().getXPosition() >
                             plant.getRange() * 121 + plant.getPosX())
                         break;
-                    if (zombies.get(i).getPredictedHealth() > 0){
+                    if (zombies.get(i).getPredictedHealth() > 0) {
                         shoot(zombies.get(i));
                         break;
                     }
@@ -75,12 +73,12 @@ public class PuffShroomController extends PlantController {
     }
 
     private void shoot(Zombie zombie) {
-        Platform.runLater(() -> {
-            ImageView pea = new ImageView(plant.getPeaImage());
-            pea.setFitWidth(35);
-            pea.setFitHeight(35);
-            pea.setPreserveRatio(true);
+        ImageView pea = new ImageView(plant.getPeaImage());
+        pea.setFitWidth(35);
+        pea.setFitHeight(35);
+        pea.setPreserveRatio(true);
 
+        Platform.runLater(() -> {
             gameController.
                     getAnchorPane().getChildren().add(pea);
 
@@ -88,10 +86,10 @@ public class PuffShroomController extends PlantController {
                     new TranslateTransition(Duration.seconds
                             (Math.abs(zombie.getXPosition() - plant.getPosX()) / 450), pea);
 
-            transition.setFromX(plant.getPosX() + 73);
-            transition.setFromY(plant.getPosY() + 7);
-            transition.setToX(zombie.getXPosition() + 80);
-            transition.setToY(plant.getPosY() + 7);
+            transition.setFromX(plant.getPosX() + 40);
+            transition.setFromY(plant.getPosY() + 72);
+            transition.setToX(zombie.getXPosition() + 110);
+            transition.setToY(plant.getPosY() + 72);
             transition.setInterpolator(Interpolator.LINEAR);
 
             transition.setOnFinished(event -> {

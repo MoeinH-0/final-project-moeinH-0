@@ -2,6 +2,7 @@ package Model.Plant.Attacker;
 
 import Controller.Other.ImageController;
 import Controller.Plant.Attacker.FumeShroomController;
+import Model.Plant.SunProducer.SunShroom;
 import javafx.scene.image.Image;
 
 public class FumeShroom extends Attacker {
