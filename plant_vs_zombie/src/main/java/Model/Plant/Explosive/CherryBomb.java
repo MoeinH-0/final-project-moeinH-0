@@ -14,6 +14,8 @@ public class CherryBomb extends Plant {
                 1000,posX, row, posY, column);
 
         explosionRadius = 1;
+
+        addPlantToController();
     }
 
     public double getExplosionRadius() {

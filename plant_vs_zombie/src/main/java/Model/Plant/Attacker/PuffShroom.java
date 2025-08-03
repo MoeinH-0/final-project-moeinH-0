@@ -16,6 +16,8 @@ public class PuffShroom extends Attacker{
                 20, 1.5, 2.5, 2, posX, row,posY, column);
 
         this.sleepImage = ImageController.getImage("/plant/puff-shroom/PuffShroomSleep.gif");
+
+        addPlantToController();
     }
 
     public Image getSleepImage() {

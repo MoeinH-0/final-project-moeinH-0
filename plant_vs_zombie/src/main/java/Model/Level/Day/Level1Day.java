@@ -70,6 +70,5 @@ public class Level1Day extends Level {
         zombies.add(new NormalZombie(1, 10));
         zombies.add(new NormalZombie(1, 15));
         zombies.add(new NormalZombie(1, 20));
-
     }
 }

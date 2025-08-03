@@ -17,6 +17,8 @@ public class Repeater extends Attacker {
                 20, 1.4, 9, 2.8, posX, row, posY, column);
 
         secondaryShotDelay = 0.1;
+
+        addPlantToController();
     }
 
     public double getSecondaryShotDelay() {

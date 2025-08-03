@@ -43,15 +43,13 @@ public class RepeaterController extends PlantController {
             int count = 0;
             while (gameController.isGameRunning() && !isPlantDead) {
                 try {
-                    Thread.sleep(150);
+                    Thread.sleep(300);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
 
                 if (zombies.isEmpty())
                     continue;
-
-                zombies.sort(Comparator.comparing(Zombie::getXPosition));
 
                 for (int i = 0; i < zombies.size(); i++) {
                     if (zombies.getFirst().getXPosition() >
@@ -68,7 +66,7 @@ public class RepeaterController extends PlantController {
                     continue;
 
                 try {
-                    Thread.sleep((long) (plant.getFireRate() * 1000 - 100));
+                    Thread.sleep((long) (plant.getFireRate() * 1000 - 300));
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }

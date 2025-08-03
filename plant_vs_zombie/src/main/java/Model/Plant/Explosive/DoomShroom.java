@@ -28,6 +28,8 @@ public class DoomShroom extends Plant {
         sleepImage = ImageController.getImage("/plant/doom-shroom/Sleep.gif");
         craterImag = ImageController.getImage("/plant/doom-shroom/crater.png");
         fadedCraterImage = ImageController.getImage("/plant/doom-shroom/crater_fading.png");
+
+        addPlantToController();
     }
 
     public int getCraterRecoveryTime() {

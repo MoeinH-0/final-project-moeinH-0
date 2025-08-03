@@ -1,18 +1,11 @@
 package Model.Database;
 
-import Controller.Account.PlayerController;
 import Model.Account.Player;
 import Model.Level.Day.Level1Day;
 import Model.Level.Day.Level2Day;
 import Model.Level.Day.Level3Day;
-import Model.Level.Fog.Level1Fog;
 import Model.Level.Night.*;
-import Model.Level.Roof.Level1Roof;
-import Model.Level.Pool.Level1Pool;
 import Model.Map.Card.*;
-import Model.Plant.Plant;
-import Model.Plant.SunProducer.Sunflower;
-import Model.Zombie.Zombie;
 import Model.Level.*;
 
 import java.sql.Connection;
@@ -58,20 +51,8 @@ public class DataBase {
         NightLevels.add(Level2Night.getLevel2Night());
         NightLevels.add(Level3Night.getLevel3Night());
 
-        ArrayList<Level> PoolLevels = new ArrayList<>();
-        PoolLevels.add(Level1Pool.getLevel1Pool());
-
-        ArrayList<Level> FogLevels = new ArrayList<>();
-        FogLevels.add(Level1Fog.getLevel1Fog());
-
-        ArrayList<Level> RoofLevels = new ArrayList<>();
-        RoofLevels.add(Level1Roof.getLevel1Roof());
-
         levels.add(DayLevels);
         levels.add(NightLevels);
-        levels.add(PoolLevels);
-        levels.add(FogLevels);
-        levels.add(RoofLevels);
     }
 
     public void initAllPlantCards() {

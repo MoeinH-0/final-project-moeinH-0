@@ -42,7 +42,7 @@ public class PuffShroomController extends PlantController {
         new Thread(() -> {
             while (gameController.isGameRunning() && !isPlantDead) {
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(300);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -50,7 +50,7 @@ public class PuffShroomController extends PlantController {
                 if (zombies.isEmpty())
                     continue;
 
-                zombies.sort(Comparator.comparing(Zombie::getXPosition));
+//                zombies.sort(Comparator.comparing(Zombie::getXPosition));
 
                 for (int i = 0; i < zombies.size(); i++) {
                     if (zombies.getFirst().getXPosition() >
@@ -63,7 +63,7 @@ public class PuffShroomController extends PlantController {
                 }
 
                 try {
-                    Thread.sleep((long) (plant.getFireRate() * 1000 - 100));
+                    Thread.sleep((long) (plant.getFireRate() * 1000 - 300));
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }

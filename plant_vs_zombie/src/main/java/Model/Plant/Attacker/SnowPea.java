@@ -11,6 +11,8 @@ public class SnowPea extends Attacker{
                 ImageController.getImage("/bullet/SnowPea/icebullet.png"),
                 ImageController.getImage("/map/common/blank.png"),
                 20, 1.4, 9, 2.8, posX, row, posY, column);
+
+        addPlantToController();
     }
 
     @Override

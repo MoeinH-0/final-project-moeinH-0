@@ -21,6 +21,8 @@ public class WallNut extends Plant {
         this.brokenImage = ImageController.getImage("/plant/wall-nut/Wallnut_cracked2.gif");
         this.crackedHealth = 2600;
         this.brokenHealth = 1300;
+
+        addPlantToController();
     }
 
     public Image getCrackedImage() {

@@ -19,6 +19,8 @@ public class IceShroom extends Plant {
         explosionRadius = 20;
         frozenImage = ImageController.getImage("/plant/ice-shroom/Snow.gif");
         sleepImage = ImageController.getImage("/plant/ice-shroom/iceShroomSleep.gif");
+
+        addPlantToController();
     }
 
     public int getExplosionRadius() {

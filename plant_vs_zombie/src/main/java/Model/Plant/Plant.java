@@ -25,8 +25,6 @@ public abstract class Plant {
         this.row = row;
         this.posY = posY;
         this.column = column;
-
-        addPlantToController();
     }
 
     protected abstract void addPlantToController();

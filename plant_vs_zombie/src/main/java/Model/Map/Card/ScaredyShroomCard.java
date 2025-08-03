@@ -29,4 +29,8 @@ public class ScaredyShroomCard extends PlantCard {
         return new ScaredyShroom(posX, row, posY, column);
     }
 
+    @Override
+    public double getImageOffsetY() {
+        return -10;
+    }
 }

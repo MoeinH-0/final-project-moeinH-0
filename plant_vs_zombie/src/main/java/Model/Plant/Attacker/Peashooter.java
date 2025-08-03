@@ -14,6 +14,8 @@ public class Peashooter extends Attacker {
                 ImageController.getImage("/bullet/Pea/pea.png"),
                 ImageController.getImage("/bullet/Pea/PeaNormalExplode.png"),
                 20, 1.4, 9, 2.8, posX, row, posY, column);
+
+        addPlantToController();
     }
 
     @Override

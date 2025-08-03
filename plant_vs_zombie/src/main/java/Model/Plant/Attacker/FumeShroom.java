@@ -22,6 +22,8 @@ public class FumeShroom extends Attacker {
 
         this.sleepImage =
                 ImageController.getImage("/plant/fume-shroom/FumeShroomSleep.gif");
+
+        addPlantToController();
     }
 
     public Image getAttackImage() {

@@ -21,6 +21,8 @@ public class ScaredyShroom extends Attacker{
         this.cryingImage = ImageController.getImage("/plant/scaredy-shroom/ScaredyShroomCry.gif");
         this.cryingRange = 1;
         this.sleepImage = ImageController.getImage("/plant/scaredy-shroom/ScaredyShroomSleep.gif");
+
+        addPlantToController();
     }
 
     public Image getCryingImage() {
