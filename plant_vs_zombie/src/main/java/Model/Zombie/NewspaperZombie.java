@@ -7,7 +7,6 @@ import javafx.scene.image.Image;
 public class NewspaperZombie extends Zombie {
 
     private final double secondSpeed;
-    private int newspaperHealth;
 
     private final Image dieImage;
     private final Image headImage;
@@ -21,7 +20,7 @@ public class NewspaperZombie extends Zombie {
 
     public NewspaperZombie(int row, double spawnTime) {
 
-        super(180, .15, 100, 1.3, row, spawnTime);
+        super(350, .15, 100, 1.3, row, spawnTime);
         this.secondSpeed = .35;
         addZombieToController();
 
@@ -60,14 +59,6 @@ public class NewspaperZombie extends Zombie {
 
     public double getSecondSpeed() {
         return secondSpeed;
-    }
-
-    public int getNewspaperHealth() {
-        return newspaperHealth;
-    }
-
-    public void setNewspaperHealth(int newspaperHealth) {
-        this.newspaperHealth = newspaperHealth;
     }
 
     public Image getDieImage() {

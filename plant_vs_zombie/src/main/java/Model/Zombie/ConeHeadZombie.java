@@ -5,17 +5,14 @@ import Controller.Zombie.ConeHeadZombieController;
 import Controller.Zombie.ScreenDoorZombieController;
 import javafx.scene.image.Image;
 
-public class ConeHeadZombie extends NormalZombie{
-
-    private int coneHealth;
+public class ConeHeadZombie extends NormalZombie {
 
     private final Image coneHeadZombieImage;
     private final Image coneHeadZombieAttackImage;
 
     public ConeHeadZombie(int row, double spawnTime) {
 
-        super(row, spawnTime);
-        coneHealth = 170;
+        super(370, row, spawnTime);
         addZombieToController();
 
         coneHeadZombieImage =
@@ -30,10 +27,6 @@ public class ConeHeadZombie extends NormalZombie{
         controller = new ConeHeadZombieController(this);
     }
 
-    public int getConeHealth() {
-        return coneHealth;
-    }
-
     public Image getConeHeadZombieImage() {
         return coneHeadZombieImage;
     }
@@ -42,7 +35,4 @@ public class ConeHeadZombie extends NormalZombie{
         return coneHeadZombieAttackImage;
     }
 
-    public void setConeHealth(int coneHealth) {
-        this.coneHealth = coneHealth;
-    }
 }

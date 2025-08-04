@@ -65,15 +65,18 @@ public abstract class ZombieController {
 
     protected void checkPlants() {
         new Thread(() -> {
-            while (!isZombieDead && GameController.getGameController().isGameRunning() && !isZombieAttacking) {
+            while (!isZombieDead && GameController.getGameController().isGameRunning()) {
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
 
+                if (isZombieAttacking)
+                    continue;
+
                 for (Plant plant : plants) {
-                    if (zombie.getXPosition() - plant.getPosX() < -10 && zombie.getXPosition() - plant.getPosX() > -80) {
+                    if (zombie.getXPosition() - plant.getPosX() < -10 && zombie.getXPosition() - plant.getPosX() > -180) {
                         attackPlants(plant);
                         isZombieAttacking = true;
                         break;

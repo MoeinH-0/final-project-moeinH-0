@@ -14,7 +14,7 @@ public class ScreenDoorZombie extends NormalZombie {
     private final Image screenDoorZombieLostHeadAttackImage;
     private int doorHealth;
 
-    private ScreenDoorZombie(int row , double spawnTime) {
+    public ScreenDoorZombie(int row , double spawnTime) {
         super(400, row, spawnTime);
         doorHealth = 700;
         addZombieToController();
@@ -26,10 +26,10 @@ public class ScreenDoorZombie extends NormalZombie {
                 ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombieAttack.gif");
 
         screenDoorZombieLostHeadImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombieLostHeadWalk1.gif");
+                ImageController.getImage("/zombie/Screen Door Zombie/LostHeadWalk1.gif");
 
         screenDoorZombieLostHeadAttackImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombieLostHeadAttack1.gif");
+                ImageController.getImage("/zombie/Screen Door Zombie/LostHeadAttack1.gif");
     }
 
     @Override

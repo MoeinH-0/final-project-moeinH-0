@@ -97,5 +97,4 @@ public class NormalZombieController extends ZombieController {
                 GameController.
                         getGameController().getAnchorPane();
     }
-
 }
