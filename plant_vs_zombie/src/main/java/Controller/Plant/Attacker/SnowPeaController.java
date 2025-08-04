@@ -63,7 +63,7 @@ public class SnowPeaController extends PlantController {
             transition.setOnFinished(event -> {
                 gameController.getAnchorPane().getChildren().remove(snowBall);
                 zombie.getController().takeDamage(plant.getDamage());
-                zombie.getController().freezeZombie();
+                zombie.getController().freezeZombie(500);
             });
             transition.setCycleCount(1);
             transition.play();
@@ -73,7 +73,7 @@ public class SnowPeaController extends PlantController {
 
     private void checkZombies() {
         new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException e) {

@@ -40,7 +40,7 @@ public class PuffShroomController extends PlantController {
 
     private void checkZombies() {
         new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException e) {

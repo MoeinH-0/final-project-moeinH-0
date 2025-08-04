@@ -1,6 +1,7 @@
 package Model.Level.Day;
 
 import Model.Level.Level;
+import Model.Zombie.ConeHeadZombie;
 import Model.Zombie.FlagZombie;
 import Model.Zombie.NormalZombie;
 import javafx.scene.image.ImageView;
@@ -65,10 +66,10 @@ public class Level1Day extends Level {
 //        zombies.add(new NormalZombie(0,66));
 //        zombies.add(new NormalZombie(1,66));
 
-        zombies.add(new NormalZombie(1, 0));
-        zombies.add(new NormalZombie(1, 5));
-        zombies.add(new NormalZombie(1, 10));
-        zombies.add(new NormalZombie(1, 15));
-        zombies.add(new NormalZombie(1, 20));
+        zombies.add(new ConeHeadZombie(0, 0));
+        zombies.add(new ConeHeadZombie(1, 0));
+        zombies.add(new FlagZombie(2, 0));
+        zombies.add(new FlagZombie(3, 0));
+        zombies.add(new NormalZombie(4, 0));
     }
 }

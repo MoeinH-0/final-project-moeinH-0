@@ -7,7 +7,6 @@ import javafx.scene.image.ImageView;
 
 public abstract class PlantController {
 
-    protected boolean isPlantDead;
     protected ImageView plantImageView;
     private final Plant plant;
     protected final GameController gameController;
@@ -24,7 +23,7 @@ public abstract class PlantController {
         plant.setHealth(plant.getHealth() - amount);
         if (plant.getHealth() <= 0) {
             removePlant();
-            isPlantDead = true;
+            plant.setPlantDead();
         }
     }
 

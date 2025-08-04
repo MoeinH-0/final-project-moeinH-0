@@ -240,6 +240,8 @@ public class GameController {
         tileImage.setImage(null);
         tileImage.setLayoutX(column * 121 + 400);
         tileImage.setLayoutY(row * 144 + 138);
+        tileImage.setFitHeight(100);
+        tileImage.setFitWidth(100);
         if (row == 2)
             tileImage.setLayoutY(tileImage.getLayoutY() + 13);
         for (int i = 0; i < currentPlants.get(row).size(); i++) {

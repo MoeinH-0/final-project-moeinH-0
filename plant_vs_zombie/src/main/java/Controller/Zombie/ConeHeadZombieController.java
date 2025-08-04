@@ -23,9 +23,10 @@ public class ConeHeadZombieController extends ZombieController {
     }
 
     @Override
-    protected void attackPlants() {
+    protected void dieZombie() {
 
     }
+
 
     @Override
     protected void setPlantsInRow() {

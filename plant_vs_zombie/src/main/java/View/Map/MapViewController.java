@@ -41,23 +41,5 @@ public class MapViewController {
         MapController.getMaoController().setAnchorPane(anchorPane);
         GameController.getGameController().setSunAmountLabel(sunAmount);
         GameController.getGameController().setAnchorPane(anchorPane);
-        if (!keepFrontCardBar.isAlive()) {
-            keepFrontCardBar.start();
-        }
     }
-
-    Thread keepFrontCardBar = new Thread(() -> {
-        while (true) {
-            if (GameController.getGameController().isGameRunning()) {
-                Platform.runLater(() -> {
-                    cardBar.toFront();
-                });
-                try {
-                    Thread.sleep(2000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-    });
 }

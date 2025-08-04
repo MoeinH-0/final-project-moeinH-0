@@ -1,6 +1,9 @@
 package Model.Zombie;
 
+import Controller.Other.ImageController;
 import Controller.Zombie.ZombieController;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public abstract class Zombie {
 
@@ -14,6 +17,7 @@ public abstract class Zombie {
     private final double spawnTime;
     protected ZombieController controller;
     private final double[] initialYPos;
+    private final Image burnImage;
 
 
     public Zombie(int health, double speed, int damage,
@@ -25,6 +29,8 @@ public abstract class Zombie {
         this.attackCooldown = attackCooldown;
         this.row = row;
         this.spawnTime = spawnTime;
+
+        burnImage = ImageController.getImage("/zombie/common/BoomDie.gif");
 
         initialYPos = new double[]{45,180,335,450,610};
         xPosition = 1460.0;
@@ -72,6 +78,10 @@ public abstract class Zombie {
 
     public synchronized void setHealth(int health) {
         this.health = health;
+    }
+
+    public Image getBurnImage() {
+        return burnImage;
     }
 
     public synchronized void setPredictedHealth(int predictedHealth) {

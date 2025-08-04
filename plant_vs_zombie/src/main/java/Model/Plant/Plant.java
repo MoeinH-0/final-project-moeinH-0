@@ -14,6 +14,7 @@ public abstract class Plant {
     private final double posY;
     private final int column;
     protected PlantController controller;
+    private boolean isPlantDead = false;
 
     public Plant(boolean isUsableInDay, int sunCost, Image palntImage,
                  int health, double posX, int row,double posY,int column) {
@@ -69,4 +70,11 @@ public abstract class Plant {
         this.health = health;
     }
 
+    public boolean isPlantDead() {
+        return isPlantDead;
+    }
+
+    public void setPlantDead() {
+        isPlantDead = true;
+    }
 }

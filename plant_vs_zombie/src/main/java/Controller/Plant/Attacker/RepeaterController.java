@@ -41,7 +41,7 @@ public class RepeaterController extends PlantController {
     private void checkZombies() {
         new Thread(() -> {
             int count = 0;
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException e) {

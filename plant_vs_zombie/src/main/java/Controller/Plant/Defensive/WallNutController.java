@@ -8,6 +8,7 @@ import javafx.application.Platform;
 public class WallNutController extends PlantController {
 
     private final WallNut plant;
+    private int changedImageCount = 0;
 
     public WallNutController(WallNut plant) {
         super(plant);
@@ -16,7 +17,7 @@ public class WallNutController extends PlantController {
 
     @Override
     public void activePlant() {
-
+        setImagView();
     }
 
     @Override
@@ -24,24 +25,20 @@ public class WallNutController extends PlantController {
         plant.setHealth(plant.getHealth() - amount);
         if (plant.getHealth() <= 0) {
             removePlant();
-            isPlantDead = true;
+            plant.setPlantDead();
         }
         changeImage();
     }
 
     private void changeImage() {
-        if (plant.getHealth() <= plant.getBrokenHealth()) {
-            if (plantImageView.getImage().equals(plant.getBrokenImage()))
-                return;
-
+        if (plant.getHealth() <= plant.getBrokenHealth() && changedImageCount == 1) {
+            changedImageCount++;
             Platform.runLater(() -> {
                 plantImageView.setImage(plant.getBrokenImage());
             });
 
-        } else if (plant.getHealth() <= plant.getCrackedHealth()) {
-            if (plantImageView.getImage().equals(plant.getCrackedImage()))
-                return;
-
+        } else if (plant.getHealth() <= plant.getCrackedHealth() && changedImageCount == 0) {
+            changedImageCount++;
             Platform.runLater(() -> {
                 plantImageView.setImage(plant.getCrackedImage());
             });

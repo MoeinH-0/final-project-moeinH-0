@@ -32,8 +32,7 @@ public class CherryBombController extends PlantController {
                     Zombie zombie = zombies.get(i).get(j);
                     if (Math.abs(zombie.getRow() - plant.getRow()) <=
                             plant.getExplosionRadius() &&
-                            Math.abs(plant.getPosX() - zombie.getXPosition()) + 80 <=
-                    plant.getExplosionRadius() * 121)
+                            Math.abs(plant.getPosX() - zombie.getXPosition()) <= 100)
                         zombie.getController().burnZombie();
                 }
             try {

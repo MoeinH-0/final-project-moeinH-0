@@ -39,7 +39,7 @@ public class ScaredyShroomController extends PlantController {
 
     private void checkCrying() {
         new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
@@ -65,7 +65,7 @@ public class ScaredyShroomController extends PlantController {
 
     private void checkZombies() {
         new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException e) {

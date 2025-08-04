@@ -36,7 +36,7 @@ public class PeashooterController extends PlantController {
 
     private void checkZombies() {
         new Thread(() -> {
-            while (gameController.isGameRunning() && !isPlantDead) {
+            while (gameController.isGameRunning() && !plant.isPlantDead()) {
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException e) {
@@ -45,8 +45,6 @@ public class PeashooterController extends PlantController {
 
                 if (zombies.isEmpty())
                     continue;
-
-//                zombies.sort(Comparator.comparing(Zombie::getXPosition));
 
                 for (int i = 0; i < zombies.size(); i++) {
                     if (zombies.getFirst().getXPosition() >

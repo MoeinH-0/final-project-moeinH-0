@@ -8,13 +8,10 @@ import javafx.scene.image.Image;
 public class DoomShroom extends Plant {
 
     private final int craterRecoveryTime;
-    private final int doomExplosionWidth;
-    private final int doomExplosionHeight;
+    private final double explosionRadius;
     private final Image sleepImage;
     private final Image craterImag;
     private final Image fadedCraterImage;
-
-
 
     public DoomShroom(double posX, int row, double posY, int column) {
         super(false, 125,
@@ -22,8 +19,7 @@ public class DoomShroom extends Plant {
                 1000, posX, row, posY, column);
 
         craterRecoveryTime = 180;
-        doomExplosionWidth = 7;
-        doomExplosionHeight = 5;
+        explosionRadius = 3;
 
         sleepImage = ImageController.getImage("/plant/doom-shroom/Sleep.gif");
         craterImag = ImageController.getImage("/plant/doom-shroom/crater.png");
@@ -36,12 +32,8 @@ public class DoomShroom extends Plant {
         return craterRecoveryTime;
     }
 
-    public int getDoomExplosionWidth() {
-        return doomExplosionWidth;
-    }
-
-    public int getDoomExplosionHeight() {
-        return doomExplosionHeight;
+    public double getExplosionRadius() {
+        return explosionRadius;
     }
 
     public Image getSleepImage() {
