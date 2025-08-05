@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="View.Menu.Welcome"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.Welcome">
+   <children>
+      <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/menu/Coffee%20Break%20in%20Plant%20Defense.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="870.0" fitWidth="861.0" layoutX="350.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/menu/memu%20with%20zombie%20hand.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="loginImage" fitHeight="130.0" fitWidth="268.0" layoutX="774.0" layoutY="611.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/menu/log%20in%20button2.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="signupImage" fitHeight="111.0" fitWidth="287.0" layoutX="501.0" layoutY="617.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/menu/sign%20up%20button2.png" />
+         </image>
+      </ImageView>
+   </children>
 </AnchorPane>

@@ -1,18 +1,13 @@
 package Main;
 
-import Controller.Game.GameController;
-import Model.Account.Player;
-import Model.Database.DataBase;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.Objects;
 
 public class Main extends Application {
@@ -24,7 +19,10 @@ public class Main extends Application {
 
         mainStage = stage;
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/FirstPage.fxml"));
-        Main.setScene(new Scene(fxmlLoader.load()));
+        Parent root = fxmlLoader.load();
+        Scene scene = new Scene(root);
+        mainStage.setScene(scene);
+
 //        try {
 //            startGame();
 //        } catch (SQLException e) {
@@ -43,8 +41,8 @@ public class Main extends Application {
         launch();
     }
 
-    public static void setScene(Scene scene) {
-        mainStage.setScene(scene);
+    public static void setRoot(Parent root) {
+        mainStage.getScene().setRoot(root);
     }
 
     private void setIcon() {

@@ -170,6 +170,7 @@ public abstract class ZombieController {
 
     public void removeZombie() {
         isZombieDead = true;
+        movingTransition.stop();
         Platform.runLater(() -> {
             anchorPane.getChildren().remove(zombieImageView);
         });

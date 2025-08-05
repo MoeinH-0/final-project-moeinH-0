@@ -1,14 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="View.Menu.LoginController"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.LoginController">
+   <children>
+      <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/menu/Coffee%20Break%20in%20Plant%20Defense.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="621.0" fitWidth="600.0" layoutX="471.0" layoutY="130.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/login%20menu/log%20in%20menu_.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="submitImage" fitHeight="164.0" fitWidth="365.0" layoutX="586.0" layoutY="568.0" onMouseClicked="#submitMouseClicked" onMouseEntered="#submitMouseEntered" onMouseExited="#submitMouseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/login%20menu/submit%20button.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="backImage" fitHeight="85.0" fitWidth="130.0" layoutX="875.0" layoutY="470.0" onMouseClicked="#backMouseClicked" onMouseEntered="#backMouseEntered" onMouseExited="#backMouseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/login%20menu/back%20button.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="usernameFiled" layoutX="726.0" layoutY="275.0" prefHeight="36.0" prefWidth="274.0" style="-fx-font-size: 35;" />
+      <TextField fx:id="passwordFiled" layoutX="761.0" layoutY="398.0" prefHeight="48.0" prefWidth="250.0" style="-fx-font-size: 30;" />
+      <ImageView fitHeight="58.0" fitWidth="231.0" layoutX="531.0" layoutY="393.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/welcome%20menu/login%20menu/..png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="warningImage" fitHeight="109.0" fitWidth="358.0" layoutX="523.0" layoutY="456.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../../menu/welcome%20menu/login%20menu/wrong%20username%20or%20password%20.png" />
+         </image></ImageView>
+   </children>
 </AnchorPane>

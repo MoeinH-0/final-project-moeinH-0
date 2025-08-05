@@ -1,6 +1,5 @@
 package Controller.Other;
 
-import java.awt.*;
 import java.util.Objects;
 
 import javafx.scene.Cursor;
@@ -14,7 +13,7 @@ public class ImageController {
     }
 
     public static void setHandCursorOnHover(ImageView imageView){
-        imageView.setOnMouseEntered(event -> {imageView.setCursor(Cursor.HAND);});
-        imageView.setOnMouseExited(event -> {imageView.setCursor(Cursor.DEFAULT);});
+        imageView.setOnMouseEntered(event -> imageView.setCursor(Cursor.HAND));
+        imageView.setOnMouseExited(event -> imageView.setCursor(Cursor.DEFAULT));
     }
 }

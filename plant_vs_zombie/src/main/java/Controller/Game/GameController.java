@@ -66,7 +66,7 @@ public class GameController {
         mapData = currentLevel.getMapInfo();
         mapImages = currentLevel.getMapImageViews();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Map/Map.fxml"));
-        Main.setScene(new Scene(fxmlLoader.load()));
+        Main.setRoot(fxmlLoader.load());
 
         followingPlantImage = new ImageView();
         followingPlantImage.setFitHeight(100);
@@ -143,8 +143,8 @@ public class GameController {
         isGameRunning = false;
         mapController.endGame(isWinner);
         SunProducer.getInstance().stop();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/Menu.fxml"));
-        Main.setScene(new Scene(fxmlLoader.load()));
+//        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/Menu.fxml"));
+//        Main.setRoot(new Scene(fxmlLoader.load()));
 
     }
 
