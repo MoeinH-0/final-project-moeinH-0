@@ -12,7 +12,7 @@ public class Level1Day extends Level {
     private static Level1Day instance;
 
     private Level1Day() {
-        super(1, 1,60,
+        super(1, 1,10.0,
                 new ArrayList<>());
     }
 
@@ -45,7 +45,7 @@ public class Level1Day extends Level {
 
     @Override
     protected void initWaveSpawnTimes() {
-        waveSpawnTimes.add(56.0);
+        waveSpawnTimes.add(2.0);
     }
 
     @Override

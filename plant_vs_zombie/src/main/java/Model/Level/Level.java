@@ -63,16 +63,16 @@ public abstract class Level {
         return levelNumber;
     }
 
-    public ArrayList<Zombie> getZombies() {
+    public synchronized ArrayList<Zombie> getZombies() {
         initZombies();
         return zombies;
     }
 
-    public double getFinalWaveSpawnTime() {
+    public synchronized double getFinalWaveSpawnTime() {
         return finalWaveSpawnTime;
     }
 
-    public ArrayList<Double> getWaveSpawnTimes() {
+    public synchronized ArrayList<Double> getWaveSpawnTimes() {
         return waveSpawnTimes;
     }
 

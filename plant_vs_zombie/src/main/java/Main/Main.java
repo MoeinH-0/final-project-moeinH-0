@@ -23,12 +23,13 @@ public class Main extends Application {
     public void start(Stage stage) throws IOException {
 
         mainStage = stage;
-
-        try {
-            startGame();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/FirstPage.fxml"));
+        Main.setScene(new Scene(fxmlLoader.load()));
+//        try {
+//            startGame();
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
 
         mainStage.setFullScreen(true);
         mainStage.setFullScreenExitHint("");
@@ -54,28 +55,27 @@ public class Main extends Application {
 
     }
 
-    //As long as the game doesn't have a menu
-    private void startGame() throws SQLException {
+//    private void startGame() throws SQLException {
 
-        DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","",1));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(0));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(2));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(3));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(4));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(5));
+//        DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","",1));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(0));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(2));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(3));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(4));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(5));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(6));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(7));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(8));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(9));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(10));
-        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(11));
-        try {
-            GameController.getGameController().startGame(1,1);
-        } catch (SQLException | IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(10));
+//        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(11));
+//        try {
+//            GameController.getGameController().startGame(1,1);
+//        } catch (SQLException | IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 
     public static Scene getScene() {
         return mainStage.getScene();

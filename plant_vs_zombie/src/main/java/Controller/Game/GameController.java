@@ -76,11 +76,11 @@ public class GameController {
         initFollowingPlantImage();
         shovelHandle();
 
+        currentCards = mapController.buildMap(currentLevel);
         mapController.progressBarHandle();
         mapController.showWaves();
         mapController.showFinalWave();
 
-        currentCards = mapController.buildMap(currentLevel);
         if (currentCards.isEmpty())
             mapController.chooseCards();
         cardImageViews = mapController.getCardImageViews();

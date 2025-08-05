@@ -7,12 +7,17 @@ import Model.Map.Card.PlantCard;
 import Model.Map.DayMap;
 import Model.Map.MapInfo;
 import Model.Map.NightMap;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.util.Duration;
+import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -130,31 +135,103 @@ public class MapController {
 
 
     protected void progressBarHandle() {
-//        ImageView emptyBar =
-//                new ImageView(ImageController.getImage("/map/common/FlagMeterEmpty.png"));
-//        ImageView fullBar =
-//                new ImageView(ImageController.getImage("/map/common/FlagMeterFull.png"));
-//
-//        emptyBar.setFitWidth(250);
-//        emptyBar.setFitHeight(40);
-//        fullBar.setFitWidth(250);
-//        fullBar.setFitHeight(40);
-//
-//        emptyBar.setLayoutX(1300);
-//        emptyBar.setLayoutY(850);
-//        fullBar.setLayoutX(1300);
-//        fullBar.setLayoutY(850);
-//
-//        anchorPane.getChildren().addAll(emptyBar, fullBar);
-//        Rectangle rectangle =
+        ImageView emptyBar =
+                new ImageView(ImageController.getImage("/map/common/FlagMeterEmpty.png"));
+        ImageView fullBar =
+                new ImageView(ImageController.getImage("/map/common/FlagMeterFull.png"));
+
+        emptyBar.setFitWidth(250);
+        emptyBar.setFitHeight(40);
+        fullBar.setFitWidth(250);
+        fullBar.setFitHeight(40);
+
+        emptyBar.setLayoutX(1250);
+        emptyBar.setLayoutY(820);
+        fullBar.setLayoutX(1250);
+        fullBar.setLayoutY(820);
+
+        Rectangle rectangle = new Rectangle(250, 0, 0, 40);
+        fullBar.setClip(rectangle);
+
+        anchorPane.getChildren().addAll(emptyBar, fullBar);
+
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.seconds(0),
+                        new KeyValue(rectangle.xProperty(), 250),
+                        new KeyValue(rectangle.widthProperty(), 0)
+                ),
+                new KeyFrame(Duration.seconds(currentLevel.getZombies().getLast().getSpawnTime() + 10),
+                        new KeyValue(rectangle.xProperty(), 0),
+                        new KeyValue(rectangle.widthProperty(), 250)
+                )
+        );
+        timeline.setCycleCount(1);
+        timeline.play();
+
+
     }
 
     protected void showWaves() {
+        new Thread(() -> {
+            for (int i = 0; i < currentLevel.getWaveSpawnTimes().size(); i++) {
+                int finalI = i;
+                new Thread(() -> {
+                    try {
+                        Thread.sleep((long)
+                                (currentLevel.getWaveSpawnTimes().
+                                        get(finalI) * 1000));
 
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    ImageView wave = new ImageView(ImageController.
+                            getImage("/map/common/huge_wave_of_zombies_text.png"));
+                    wave.setFitWidth(1100);
+                    wave.setFitHeight(1100);
+                    wave.setPreserveRatio(true);
+                    wave.setLayoutX(300);
+                    wave.setLayoutY(400);
+                    Platform.runLater(() ->
+                        anchorPane.getChildren().add(wave));
+                    try {
+                        Thread.sleep(6000);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    Platform.runLater(() ->
+                            anchorPane.getChildren().remove(wave));
+                }).start();
+            }
+
+        }).start();
     }
 
     protected void showFinalWave() {
+        new Thread(() -> {
+            try {
+                Thread.sleep((long)
+                        (currentLevel.getFinalWaveSpawnTime()* 1000));
 
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            ImageView wave = new ImageView(ImageController.
+                    getImage("/map/common/FinalWave.png"));
+            wave.setFitWidth(750);
+            wave.setFitHeight(750);
+            wave.setPreserveRatio(true);
+            wave.setLayoutX(450);
+            wave.setLayoutY(350);
+            Platform.runLater(() ->
+                    anchorPane.getChildren().add(wave));
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            Platform.runLater(() ->
+                    anchorPane.getChildren().remove(wave));
+        }).start();
     }
 
     public void setOpenedDoorImage(ImageView openedDoorImage) {
