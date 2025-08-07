@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="View.Menu.ScoreboardController"
-            prefHeight="400.0" prefWidth="600.0">
 
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.ScoreboardController">
+   <children>
+      <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/scoreboard%20menu/scoreboardmb.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="back" fitHeight="117.0" fitWidth="141.0" layoutX="43.0" layoutY="727.0" onMouseClicked="#backClicked" onMouseEntered="#backMouseEntered" onMouseExited="#backMouseExited" opacity="0.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/scoreboard%20menu/back%20button2.png" />
+         </image>
+      </ImageView>
+      <VBox fx:id="scoreboardVbox" alignment="TOP_CENTER" layoutX="525.0" layoutY="298.0" prefHeight="468.0" prefWidth="868.0" spacing="7.0">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets top="22.0" />
+         </padding>
+      </VBox>
+   </children>
 </AnchorPane>

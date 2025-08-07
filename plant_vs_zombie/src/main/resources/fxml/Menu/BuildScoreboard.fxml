@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane prefHeight="75.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.BuildScoreboard">
+   <children>
+      <ImageView fitHeight="75.0" fitWidth="850.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/scoreboard%20menu/scoreboardmr.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="usernameLabel" alignment="CENTER" layoutX="5.0" layoutY="3.0" prefHeight="68.0" prefWidth="206.0" style="-fx-font-size: 30;" textFill="WHITE" />
+      <Label fx:id="levelLabel" alignment="CENTER" layoutX="427.0" layoutY="3.0" prefHeight="68.0" prefWidth="206.0" style="-fx-font-size: 30;" textFill="WHITE" />
+      <Label fx:id="chapterLabel" alignment="CENTER" layoutX="217.0" layoutY="4.0" prefHeight="68.0" prefWidth="206.0" style="-fx-font-size: 30;" textFill="WHITE" />
+      <Label fx:id="lossLabel" alignment="CENTER" layoutX="639.0" layoutY="4.0" prefHeight="68.0" prefWidth="206.0" style="-fx-font-size: 30;" textFill="WHITE" />
+   </children>
+</AnchorPane>

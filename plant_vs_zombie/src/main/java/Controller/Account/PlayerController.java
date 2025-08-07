@@ -56,6 +56,7 @@ public class PlayerController {
         statement.executeUpdate();
 
         result = statement.getGeneratedKeys();
+        result.next();
         dataBase.setCurrentPlayer(new Player
                 (username,password,email,result.getInt(1)));
 
@@ -101,14 +102,13 @@ public class PlayerController {
         return "Success";
     }
 
-    public String updatePassword(String newPassword) throws SQLException {
+    public void updatePassword(String newPassword) throws SQLException {
         statement = connection.prepareStatement("UPDATE player SET password = ? WHERE id = ?");
         statement.setString(1, newPassword);
         statement.setInt(2, dataBase.getCurrentPlayer().getID());
         statement.executeUpdate();
 
         dataBase.getCurrentPlayer().setPassword(newPassword);
-        return "Success";
     }
 
     public String updateEmail(String newEmail) throws SQLException {

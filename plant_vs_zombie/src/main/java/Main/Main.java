@@ -1,5 +1,8 @@
 package Main;
 
+import Controller.Game.GameController;
+import Model.Account.Player;
+import Model.Database.DataBase;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Objects;
 
 public class Main extends Application {
@@ -23,11 +27,11 @@ public class Main extends Application {
         Scene scene = new Scene(root);
         mainStage.setScene(scene);
 
-//        try {
-//            startGame();
-//        } catch (SQLException e) {
-//            throw new RuntimeException(e);
-//        }
+        try {
+            startGame();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
         mainStage.setFullScreen(true);
         mainStage.setFullScreenExitHint("");
@@ -53,9 +57,9 @@ public class Main extends Application {
 
     }
 
-//    private void startGame() throws SQLException {
+    private void startGame() throws SQLException {
 
-//        DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","",1));
+        DataBase.getDataBase().setCurrentPlayer(new Player("Player1", "1234","email",1));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(0));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(1));
 //        DataBase.getDataBase().getCurrentPlayer().getOwnedCards().add(DataBase.getDataBase().getAllPlantCards().get(2));
@@ -73,7 +77,7 @@ public class Main extends Application {
 //        } catch (SQLException | IOException e) {
 //            throw new RuntimeException(e);
 //        }
-//    }
+    }
 
     public static Scene getScene() {
         return mainStage.getScene();
