@@ -1,5 +1,7 @@
 package Controller.Game;
 
+import Controller.Account.PlayerController;
+import Controller.Sound.SoundController;
 import Controller.Zombie.FinalWaveZombieController;
 import Main.Main;
 import Model.Database.DataBase;
@@ -8,7 +10,9 @@ import Model.Map.Card.PlantCard;
 import Model.Plant.Plant;
 import Model.Zombie.FinalWaveZombie;
 import Model.Zombie.Zombie;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -36,6 +40,15 @@ public class GameController {
     private ArrayList<ArrayList<Plant>> currentPlants;
     private ImageView followingPlantImage;
     private MapController mapController;
+    private PlayerController playerController;
+
+    {
+        try {
+            playerController = PlayerController.getPlayerController();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     private GameController() {
         try {
@@ -68,27 +81,27 @@ public class GameController {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Map/Map.fxml"));
         Main.setRoot(fxmlLoader.load());
 
+        SoundController.getInstance().changeMusicToGame();
+
         followingPlantImage = new ImageView();
         followingPlantImage.setFitHeight(100);
         followingPlantImage.setFitWidth(100);
         followingPlantImage.setPreserveRatio(true);
         followingPlantImage.setMouseTransparent(true);
         initFollowingPlantImage();
-        shovelHandle();
 
-        currentCards = mapController.buildMap(currentLevel);
+        mapController.buildMap(currentLevel);
         mapController.progressBarHandle();
         mapController.showWaves();
         mapController.showFinalWave();
 
-        if (currentCards.isEmpty())
-            mapController.chooseCards();
+        currentCards = mapController.chooseCards();
         cardImageViews = mapController.getCardImageViews();
         anchorPane.getChildren().addAll(followingPlantImage);
         enablePlantCardSelection();
 
         loadZombies();
-        initFinalWaveZombies();
+        endGame();
 
         if (chapter % 2 == 1)
             SunProducer.getInstance().start();
@@ -117,7 +130,6 @@ public class GameController {
                     currentZombies.get(zombie.getRow()).add(zombie);
                 }).start();
             }
-            endGame();
         }).start();
     }
 
@@ -142,17 +154,81 @@ public class GameController {
     public void endGame(boolean isWinner) throws IOException {
         isGameRunning = false;
         mapController.endGame(isWinner);
-        SunProducer.getInstance().stop();
-//        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/Menu/Menu.fxml"));
-//        Main.setRoot(new Scene(fxmlLoader.load()));
+        if (currentLevel.getChapterNumber() == 1)
+            SunProducer.getInstance().stop();
+        if (isWinner) {
+            int chapter = currentLevel.getChapterNumber();
+            int level = currentLevel.getLevelNumber();
+
+            if (dataBase.getCurrentPlayer().getOwnedCards().size() ==
+                    (6 * (chapter - 1)) + (level * 2)) {
+                try {
+                    playerController.updateOwnedCardIndex(2);
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+
+            level++;
+            if (level == 4){
+                chapter++;
+                level = 1;
+            }
+            try {
+                playerController.updateChapterAndLevel(chapter,level);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }else {
+            try {
+                playerController.updateLoss();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        new Thread(() -> {
+            try {
+                Thread.sleep(6000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            FXMLLoader fxmlLoader =
+                    new FXMLLoader(getClass().getResource("/fxml/Chapters/DayChapter.fxml"));
+            Parent root = null;
+            try {
+                root = fxmlLoader.load();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            Parent finalRoot = root;
+            Platform.runLater(() -> Main.setRoot(finalRoot));
+            SoundController.getInstance().changeMusicToMain();
+        }).start();
 
     }
 
     private void endGame() {
         new Thread(() -> {
             try {
+                try {
+                    Thread.sleep((long) currentLevel.getZombies().getLast().getSpawnTime() * 1000 + 5000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
                 while (isGameRunning) {
-                    if (currentZombies.isEmpty())
+                    try {
+                        Thread.sleep(500);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                    if (currentZombies.get(0).isEmpty() &&
+                    currentZombies.get(1).isEmpty() &&
+                            currentZombies.get(2).isEmpty() &&
+                            currentZombies.get(3).isEmpty() &&
+                            currentZombies.get(4).isEmpty())
+
                         endGame(true);
                 }
             } catch (IOException e) {
@@ -225,15 +301,6 @@ public class GameController {
         });
     }
 
-    public void activeLawnMower(int row) {
-
-    }
-
-    private void shovelHandle() {
-
-    }
-
-
     public void removePlant(int row, int column) {
         mapData[row][column] = "empty";
         ImageView tileImage = mapImages[row][column];
@@ -251,23 +318,6 @@ public class GameController {
                 break;
             }
         }
-    }
-
-    private void initFinalWaveZombies() {
-        new Thread(() -> {
-            for (int i = 0; i < currentLevel.getFinalWaveZombies().size() && isGameRunning; i++) {
-                FinalWaveZombie zombie = currentLevel.getFinalWaveZombies().get(i);
-                new Thread(() -> {
-                    try {
-                        Thread.sleep((long) (currentLevel.getFinalWaveSpawnTime() * 1000));
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
-                    FinalWaveZombieController.getInstance().addFinalWaveZombie(zombie);
-                    currentZombies.get(zombie.getZombie().getRow()).add(zombie.getZombie());
-                }).start();
-            }
-        }).start();
     }
 
     public void setSunAmountLabel(Label sunAmount) {
@@ -308,5 +358,9 @@ public class GameController {
 
     public ImageView getPlantImageView(int row, int column) {
         return mapImages[row][column];
+    }
+
+    public Level getCurrentLevel() {
+        return currentLevel;
     }
 }

@@ -3,6 +3,7 @@ package Model.Zombie;
 import Controller.Other.ImageController;
 import Controller.Zombie.ConeHeadZombieController;
 import Controller.Zombie.ScreenDoorZombieController;
+import Model.Image.Zombie.ConeHeadZombieImages;
 import javafx.scene.image.Image;
 
 public class ConeHeadZombie extends NormalZombie {
@@ -16,10 +17,10 @@ public class ConeHeadZombie extends NormalZombie {
         addZombieToController();
 
         coneHeadZombieImage =
-                ImageController.getImage("/zombie/Conehead Zombie/ConeheadZombie.gif");
+                ConeHeadZombieImages.getInstance().getConeHeadZombieImage();
 
         coneHeadZombieAttackImage =
-                ImageController.getImage("/zombie/Conehead Zombie/ConeheadZombieAttack.gif");
+                ConeHeadZombieImages.getInstance().getConeHeadZombieAttackImage();
     }
 
     @Override

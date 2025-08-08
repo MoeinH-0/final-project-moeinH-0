@@ -11,16 +11,15 @@ public class Level1Day extends Level {
 
     private static Level1Day instance;
 
-    private Level1Day() {
-        super(1, 1,10.0,
-                new ArrayList<>());
-    }
-
     public static Level1Day getLevel1Day() {
         if (instance == null) {
             instance = new Level1Day();
         }
         return instance;
+    }
+
+    private Level1Day() {
+        super(1, 1, 66.0);
     }
 
     @Override
@@ -39,35 +38,27 @@ public class Level1Day extends Level {
                 mapImageView[i][j] = new ImageView();
     }
 
-    @Override
-    protected void initFinalWaveZombies() {
-    }
 
     @Override
     protected void initWaveSpawnTimes() {
-        waveSpawnTimes.add(2.0);
+        waveSpawnTimes.add(58.0);
     }
 
     @Override
     protected void initZombies() {
         zombies = new ArrayList<>();
-        Random random = new Random();
-//        zombies.add(new NormalZombie(random.nextInt(5),15));
-//        zombies.add(new NormalZombie(random.nextInt(5),23));
-//        zombies.add(new NormalZombie(random.nextInt(5),35));
-//        zombies.add(new NormalZombie(2,42.5));
-//        zombies.add(new NormalZombie(4,43));
-//        zombies.add(new NormalZombie(random.nextInt(5),58));
-//        zombies.add(new FlagZombie(3,62));
-//        zombies.add(new NormalZombie(3,63));
-//        zombies.add(new NormalZombie(4,66));
-//        zombies.add(new NormalZombie(0,66));
-//        zombies.add(new NormalZombie(1,66));
+        zombies.add(new NormalZombie(3, 1));
+//        zombies.add(new NormalZombie(3, 15));
+//        zombies.add(new NormalZombie(4, 23));
+//        zombies.add(new NormalZombie(0, 35));
+//        zombies.add(new NormalZombie(2, 42.5));
+//        zombies.add(new NormalZombie(3, 43));
+//        zombies.add(new NormalZombie(4, 44));
+//        zombies.add(new FlagZombie(3, 69));
+//        zombies.add(new NormalZombie(3, 71));
+//        zombies.add(new NormalZombie(4, 73));
+//        zombies.add(new NormalZombie(0, 73));
+//        zombies.add(new NormalZombie(1, 73));
 
-        zombies.add(new ScreenDoorZombie(0, 0));
-        zombies.add(new NewspaperZombie(1, 0));
-        zombies.add(new FlagZombie(2, 5));
-        zombies.add(new FlagZombie(3, 10));
-        zombies.add(new NormalZombie(4, 15));
     }
 }

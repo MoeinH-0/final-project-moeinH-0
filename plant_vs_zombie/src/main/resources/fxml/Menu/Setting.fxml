@@ -40,9 +40,9 @@
             <Image url="@../../menu/option%20menu/back%20button1.option.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="muteImag" fitHeight="101.0" fitWidth="122.0" layoutX="202.0" layoutY="521.0" onMouseClicked="#muteMouseClicked" onMouseEntered="#muteMouseEntered" onMouseExited="#muteMoseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="muteImag" fitHeight="67.0" fitWidth="62.0" layoutX="211.0" layoutY="541.0" onMouseClicked="#muteMouseClicked" onMouseEntered="#muteMouseEntered" onMouseExited="#muteMoseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../menu/option%20menu/nosound1.png" />
+            <Image url="@../../menu/option%20menu/options_backg1%20-Recovered.png" />
          </image>
       </ImageView>
    </children>

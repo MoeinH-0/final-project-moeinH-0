@@ -36,7 +36,6 @@ public class FlagZombieController extends ZombieController{
             new Thread(() -> {
                 attackImage = zombie.getFlagZombieLostHeadAttackImage();
                 walkImage = zombie.getFlagZombieLostHeadImage();
-                zombieImageView.setImage( zombie.getFlagZombieLostHeadImage());
                 ImageView headImageView =
                         new ImageView();
                 headImageView.setFitWidth(250);
@@ -48,10 +47,11 @@ public class FlagZombieController extends ZombieController{
                 Platform.runLater(() -> {
                     headImageView.setImage(zombie.getHeadImage());
                     anchorPane.getChildren().add(headImageView);
+                    zombieImageView.setImage( zombie.getFlagZombieLostHeadImage());
                 });
 
                 try {
-                    Thread.sleep(3000);
+                    Thread.sleep(600);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -69,10 +69,10 @@ public class FlagZombieController extends ZombieController{
 
         new Thread(() -> {
             movingTransition.stop();
-            zombieImageView.setImage(zombie.getDieImage());
+            Platform.runLater(() -> zombieImageView.setImage(zombie.getDieImage()));
             isZombieDead = true;
             try {
-                Thread.sleep(3000);
+                Thread.sleep(500);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

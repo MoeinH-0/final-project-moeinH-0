@@ -32,7 +32,6 @@ public class MapController {
     private AnchorPane anchorPane;
     private ArrayList<ImageView> lawnMowers;
     private Level currentLevel;
-    private ArrayList<PlantCard> cards;
     private ArrayList<ImageView> cardImageViews;
 
 
@@ -46,7 +45,7 @@ public class MapController {
         return instance;
     }
 
-    public ArrayList<PlantCard> buildMap(Level level) throws SQLException {
+    public void buildMap(Level level) {
         currentLevel = level;
         if (level.getChapterNumber() == 1)
             mapInfo = DayMap.getDayMap();
@@ -58,51 +57,56 @@ public class MapController {
         backGround.toBack();
         initLawnMowers();
 
-        GameController.getGameController().setSunAmount(500);
-
-        cards = DataBase.getDataBase().getCurrentPlayer().getOwnedCards();
-        if (cards.size() <= 8) {
-            cardImageViews = new ArrayList<>();
-            for (PlantCard card : cards) {
-                ImageView imageView = new ImageView(card.getCardImage());
-                imageView.setFitWidth(67);
-                imageView.setFitHeight(97);
-                ImageController.setHandCursorOnHover(imageView);
-                cardBar.getChildren().add(imageView);
-                cardImageViews.add(imageView);
-            }
-            return cards;
-        }
-        return new ArrayList<>();
+        GameController.getGameController().setSunAmount(200);
     }
 
-    public ArrayList<PlantCard> chooseCards() {
-        return new ArrayList<>();
+    public ArrayList<PlantCard> chooseCards() throws SQLException {
+        ArrayList<PlantCard> cards = DataBase.getDataBase().getCurrentPlayer().getOwnedCards();
+        cardImageViews = new ArrayList<>();
+        for (int i = Math.max(0, cards.size() - 8); i < cards.size(); i++) {
+            ImageView imageView = new ImageView(cards.get(i).getCardImage());
+            imageView.setFitWidth(67);
+            imageView.setFitHeight(97);
+            ImageController.setHandCursorOnHover(imageView);
+            cardBar.getChildren().add(imageView);
+            cardImageViews.add(imageView);
+        }
+        return cards;
     }
 
     public void endGame(boolean isWinner) {
-        cardBar.getChildren().clear();
         ImageView imageView = new ImageView();
         imageView.setPreserveRatio(true);
 
         if (isWinner) {
             imageView.setImage(mapInfo.getWinImage());
-            imageView.setFitWidth(150);
-            imageView.setFitHeight(150);
+            imageView.setFitWidth(850);
+            imageView.setFitHeight(450);
+            imageView.setLayoutX(350);
+            imageView.setLayoutY(250);
         } else {
             imageView.setImage(mapInfo.getLostScreen());
-            imageView.setFitWidth(500);
-            imageView.setFitHeight(500);
-        }
-        anchorPane.getChildren().addAll(imageView);
-
-        try {
-            Thread.sleep(4000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            imageView.setFitWidth(900);
+            imageView.setFitHeight(750);
+            imageView.setLayoutX(380);
+            imageView.setLayoutY(80);
         }
 
-        anchorPane.getChildren().remove(imageView);
+        new Thread(()->{
+            Platform.runLater(()-> anchorPane.getChildren().addAll(imageView));
+
+            try {
+                Thread.sleep(4000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+
+            Platform.runLater(() -> {
+                anchorPane.getChildren().remove(imageView);
+                cardBar.getChildren().clear();
+            });
+
+        }).start();
     }
 
     private void initLawnMowers() {
@@ -156,7 +160,7 @@ public class MapController {
         anchorPane.getChildren().addAll(emptyBar, fullBar);
 
         Timeline timeline = new Timeline(
-                new KeyFrame(Duration.seconds(0),
+                new KeyFrame(Duration.seconds(currentLevel.getZombies().getFirst().getSpawnTime()),
                         new KeyValue(rectangle.xProperty(), 250),
                         new KeyValue(rectangle.widthProperty(), 0)
                 ),
@@ -192,7 +196,7 @@ public class MapController {
                     wave.setLayoutX(300);
                     wave.setLayoutY(400);
                     Platform.runLater(() ->
-                        anchorPane.getChildren().add(wave));
+                            anchorPane.getChildren().add(wave));
                     try {
                         Thread.sleep(6000);
                     } catch (InterruptedException e) {
@@ -210,7 +214,7 @@ public class MapController {
         new Thread(() -> {
             try {
                 Thread.sleep((long)
-                        (currentLevel.getFinalWaveSpawnTime()* 1000));
+                        (currentLevel.getFinalWaveSpawnTime() * 1000));
 
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);

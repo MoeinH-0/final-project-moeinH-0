@@ -28,6 +28,9 @@ public class NightChapterController {
     }
 
     @FXML
+    private ImageView backImage;
+
+    @FXML
     private ImageView level1Image;
 
     @FXML
@@ -47,6 +50,34 @@ public class NightChapterController {
 
     @FXML
     void initialize() {
+
+        backImage.setOnMouseEntered((event) -> {
+            backImage.setCursor(Cursor.HAND);
+            backImage.setOpacity(1.0);
+        });
+
+        backImage.setOnMouseExited((event) -> {
+            backImage.setCursor(Cursor.DEFAULT);
+            backImage.setOpacity(0.0);
+        });
+
+        backImage.setOnMouseClicked((event) -> {
+            backImage.setCursor(Cursor.DEFAULT);
+            backImage.setOpacity(0.0);
+            new Thread(() -> {
+                FXMLLoader fxmlLoader =
+                        new FXMLLoader(getClass().getResource("/fxml/Menu/Menu.fxml"));
+                Parent root = null;
+                try {
+                    root = fxmlLoader.load();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+                Parent finalRoot = root;
+                Platform.runLater(() -> Main.setRoot(finalRoot));
+            }).start();
+        });
 
         normalDayImage.setOnMouseEntered((event) -> {
             normalDayImage.setCursor(Cursor.HAND);

@@ -2,6 +2,7 @@ package Model.Plant.Explosive;
 
 import Controller.Other.ImageController;
 import Controller.Plant.Explosive.CherryBombController;
+import Model.Image.Plant.CherryBombImages;
 import Model.Plant.Plant;
 
 public class CherryBomb extends Plant {
@@ -10,8 +11,8 @@ public class CherryBomb extends Plant {
 
     public CherryBomb(double posX, int row, double posY, int column) {
         super(true, 150,
-                ImageController.getImage("/plant/cherry bomb/newCherryBomb.gif"),
-                1000,posX, row, posY, column);
+                CherryBombImages.getInstance().getPlantImage(),
+                500,posX, row, posY, column);
 
         explosionRadius = 1;
 

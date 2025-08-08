@@ -22,6 +22,13 @@ public class DoomShroomController extends PlantController {
     @Override
     public void activePlant() {
         setImagView();
+
+        if (gameController.getCurrentLevel().
+                getChapterNumber() == 1){
+            plantImageView.setImage(plant.getSleepImage());
+            return;
+        }
+
         getZombies();
         changeImage();
         plantImageView.setFitHeight(430);

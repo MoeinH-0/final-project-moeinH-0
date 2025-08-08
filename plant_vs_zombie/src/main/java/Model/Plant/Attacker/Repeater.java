@@ -2,6 +2,7 @@ package Model.Plant.Attacker;
 
 import Controller.Other.ImageController;
 import Controller.Plant.Attacker.RepeaterController;
+import Model.Image.Plant.RepeaterImages;
 import Model.Plant.Plant;
 import javafx.scene.image.Image;
 
@@ -11,9 +12,9 @@ public class Repeater extends Attacker {
 
     public Repeater(double posX, int row, double posY, int column) {
         super(true, 200, 300,
-                ImageController.getImage("/plant/repeater/repeater.gif"),
-                ImageController.getImage("/bullet/Pea/pea.png"),
-                ImageController.getImage("/bullet/Pea/PeaNormalExplode.png"),
+                RepeaterImages.getInstance().getPlantImage(),
+                RepeaterImages.getInstance().getPeaImage(),
+                RepeaterImages.getInstance().getPeaExplosionImage(),
                 20, 1.4, 9, 2.8, posX, row, posY, column);
 
         secondaryShotDelay = 0.1;

@@ -3,7 +3,6 @@ package Model.Zombie;
 import Controller.Other.ImageController;
 import Controller.Zombie.ZombieController;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 public abstract class Zombie {
 

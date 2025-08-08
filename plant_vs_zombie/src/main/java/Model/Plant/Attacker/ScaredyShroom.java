@@ -2,6 +2,7 @@ package Model.Plant.Attacker;
 
 import Controller.Other.ImageController;
 import Controller.Plant.Attacker.ScaredyShroomController;
+import Model.Image.Plant.ScaredyShroomImages;
 import javafx.scene.image.Image;
 
 public class ScaredyShroom extends Attacker{
@@ -13,14 +14,14 @@ public class ScaredyShroom extends Attacker{
 
     public ScaredyShroom(double posX, int row, double posY, int column) {
         super(false, 25, 300,
-                ImageController.getImage("/plant/scaredy-shroom/ScaredyShroom.gif"),
-                ImageController.getImage("/bullet/Shroom/PuffShroom.png"),
-                ImageController.getImage("/bullet/Shroom/BulletMushRoomExplode.gif"),
+                ScaredyShroomImages.getInstance().getPlantImage(),
+                ScaredyShroomImages.getInstance().getPeaImage(),
+                ScaredyShroomImages.getInstance().getPeaExplosionImage(),
                 20, 1.5, 6,2.8, posX, row,posY, column);
 
-        this.cryingImage = ImageController.getImage("/plant/scaredy-shroom/ScaredyShroomCry.gif");
+        this.cryingImage = ScaredyShroomImages.getInstance().getCryingImage();
         this.cryingRange = 1;
-        this.sleepImage = ImageController.getImage("/plant/scaredy-shroom/ScaredyShroomSleep.gif");
+        this.sleepImage = ScaredyShroomImages.getInstance().getSleepImage();
 
         addPlantToController();
     }

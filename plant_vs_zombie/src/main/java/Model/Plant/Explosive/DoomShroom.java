@@ -2,6 +2,7 @@ package Model.Plant.Explosive;
 
 import Controller.Other.ImageController;
 import Controller.Plant.Explosive.DoomShroomController;
+import Model.Image.Plant.DoomShroomImages;
 import Model.Plant.Plant;
 import javafx.scene.image.Image;
 
@@ -15,15 +16,15 @@ public class DoomShroom extends Plant {
 
     public DoomShroom(double posX, int row, double posY, int column) {
         super(false, 125,
-                ImageController.getImage("/plant/doom-shroom/DoomShroom.gif"),
+                DoomShroomImages.getInstance().getPlantImage(),
                 1000, posX, row, posY, column);
 
         craterRecoveryTime = 180;
         explosionRadius = 3;
 
-        sleepImage = ImageController.getImage("/plant/doom-shroom/Sleep.gif");
-        craterImag = ImageController.getImage("/plant/doom-shroom/crater.png");
-        fadedCraterImage = ImageController.getImage("/plant/doom-shroom/crater_fading.png");
+        sleepImage = DoomShroomImages.getInstance().getSleepImage();
+        craterImag = DoomShroomImages.getInstance().getCraterImag();
+        fadedCraterImage = DoomShroomImages.getInstance().getFadedCraterImage() ;
 
         addPlantToController();
     }

@@ -28,6 +28,13 @@ public class ScaredyShroomController extends PlantController {
     @Override
     public void activePlant() {
         setImagView();
+
+        if (gameController.getCurrentLevel().
+                getChapterNumber() == 1){
+            plantImageView.setImage(plant.getSleepImage());
+            return;
+        }
+
         getZombies();
         checkZombies();
         checkCrying();

@@ -15,6 +15,7 @@ import javafx.application.Platform;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public abstract class ZombieController {
@@ -59,6 +60,14 @@ public abstract class ZombieController {
             movingTransition.setCycleCount(1);
             movingTransition.play();
             updateZombieXPosition();
+            movingTransition.setOnFinished(event -> {
+                try {
+                    if (zombie.getXPosition() <= 300)
+                        GameController.getGameController().endGame(false);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
         });
 
     }
@@ -110,14 +119,18 @@ public abstract class ZombieController {
 
     public void burnZombie() {
         movingTransition.pause();
-        Platform.runLater(() -> zombieImageView.setImage(zombie.getBurnImage()));
         new Thread(() -> {
+            Platform.runLater(() -> {
+                Image image = zombie.getBurnImage();
+                zombieImageView.setImage(image);
+                zombieImageView.setFitWidth(300);
+                zombieImageView.setFitHeight(300);
+            });
             try {
-                Thread.sleep(1500);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-
             removeZombie();
         }).start();
     }

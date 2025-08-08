@@ -10,6 +10,8 @@ import javafx.application.Platform;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
+import java.io.IOException;
+
 public class NewspaperZombieController extends ZombieController {
 
     private final NewspaperZombie zombie;
@@ -51,7 +53,15 @@ public class NewspaperZombieController extends ZombieController {
             movingTransition.setInterpolator(Interpolator.LINEAR);
             movingTransition.setCycleCount(1);
             movingTransition.play();
-            updateZombieXPosition();
+            movingTransition.setOnFinished(e -> {
+                try {
+                    if (zombie.getXPosition() <= 250)
+                        GameController.getGameController().endGame(false);
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+                updateZombieXPosition();
+            });
         });
     }
 
@@ -86,6 +96,14 @@ public class NewspaperZombieController extends ZombieController {
                     movingTransition.setInterpolator(Interpolator.LINEAR);
                     movingTransition.setCycleCount(1);
                     movingTransition.play();
+                    movingTransition.setOnFinished(e -> {
+                        try {
+                            if (zombie.getXPosition() <= 250)
+                                GameController.getGameController().endGame(false);
+                        } catch (IOException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                    });
                     updateZombieXPosition();
                 });
 

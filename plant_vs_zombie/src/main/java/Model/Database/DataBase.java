@@ -21,6 +21,7 @@ public class DataBase {
     private final ArrayList<ArrayList<Level>> levels;
     private final ArrayList<PlantCard> allPlantCards;
     private Player currentPlayer;
+    private boolean isMuted = false;
 
     private DataBase() throws SQLException {
         connection = DriverManager.getConnection
@@ -88,5 +89,13 @@ public class DataBase {
 
     public ArrayList<PlantCard> getAllPlantCards() {
         return allPlantCards;
+    }
+
+    public boolean isMuted() {
+        return isMuted;
+    }
+
+    public void setMuted(boolean muted) {
+        isMuted = muted;
     }
 }

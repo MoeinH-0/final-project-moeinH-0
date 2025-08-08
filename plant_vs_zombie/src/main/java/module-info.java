@@ -9,11 +9,13 @@ module org.example.plant_vs_zombie {
     opens Main to javafx.fxml;
     opens View.Menu to javafx.fxml;
     opens View.Map to javafx.fxml;
+    opens View.Chapters to javafx.fxml;
 
 
     exports Main;
     exports View.Menu;
     exports View.Map;
+    exports View.Chapters;
 
 
 }

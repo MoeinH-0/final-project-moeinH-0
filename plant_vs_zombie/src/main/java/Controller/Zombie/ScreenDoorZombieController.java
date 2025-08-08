@@ -58,8 +58,6 @@ public class ScreenDoorZombieController extends ZombieController{
             }else {
                 attackImage = zombie.getLostHeadAttackImage();
                 walkImage = zombie.getLostHeadImage();
-                Platform.runLater(() ->
-                        zombieImageView.setImage( zombie.getLostHeadImage()));
             }
             new Thread(() -> {
                 ImageView headImageView =
@@ -73,10 +71,11 @@ public class ScreenDoorZombieController extends ZombieController{
                 Platform.runLater(() -> {
                     headImageView.setImage(zombie.getHeadImage());
                     anchorPane.getChildren().add(headImageView);
+                    zombieImageView.setImage( zombie.getLostHeadImage());
                 });
 
                 try {
-                    Thread.sleep(3000);
+                    Thread.sleep(600);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -94,10 +93,10 @@ public class ScreenDoorZombieController extends ZombieController{
 
         new Thread(() -> {
             movingTransition.stop();
-            zombieImageView.setImage(zombie.getDieImage());
+            Platform.runLater(() -> zombieImageView.setImage(zombie.getDieImage()));
             isZombieDead = true;
             try {
-                Thread.sleep(3000);
+                Thread.sleep(500);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

@@ -4,6 +4,7 @@ package Model.Zombie;
 import Controller.Other.ImageController;
 import Controller.Zombie.NormalZombieController;
 import Controller.Zombie.ScreenDoorZombieController;
+import Model.Image.Zombie.ScreenDoorZombieImages;
 import javafx.scene.image.Image;
 
 public class ScreenDoorZombie extends NormalZombie {
@@ -20,16 +21,16 @@ public class ScreenDoorZombie extends NormalZombie {
         addZombieToController();
 
         screenDoorZombieImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombie.gif");
+                ScreenDoorZombieImages.getInstance().getScreenDoorZombieImage();
 
         screenDoorZombieAttackImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/ScreenDoorZombieAttack.gif");
+                ScreenDoorZombieImages.getInstance().getScreenDoorZombieAttackImage();
 
         screenDoorZombieLostHeadImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/LostHeadWalk1.gif");
+                ScreenDoorZombieImages.getInstance().getScreenDoorZombieLostHeadImage();
 
         screenDoorZombieLostHeadAttackImage =
-                ImageController.getImage("/zombie/Screen Door Zombie/LostHeadAttack1.gif");
+                ScreenDoorZombieImages.getInstance().getScreenDoorZombieLostHeadAttackImage();
     }
 
     @Override

@@ -58,7 +58,7 @@ public class PlayerController {
         result = statement.getGeneratedKeys();
         result.next();
         dataBase.setCurrentPlayer(new Player
-                (username,password,email,result.getInt(1)));
+                (username, password, email, result.getInt(1)));
 
         for (int i = 0; i < 2; i++)
             dataBase.getCurrentPlayer().getOwnedCards().add(
@@ -78,7 +78,7 @@ public class PlayerController {
             dataBase.setCurrentPlayer(new Player
                     (username, password, result.getString("email"), result.getInt("ID")));
 
-            for (int i = 0; i < result.getInt("ownedCardIndex") ;i++)
+            for (int i = 0; i <= result.getInt("ownedCardIndex"); i++)
                 dataBase.getCurrentPlayer().getOwnedCards().add(
                         dataBase.getAllPlantCards().get(i));
             return "Success";
@@ -150,12 +150,16 @@ public class PlayerController {
         return "Success";
     }
 
-    public String updateOwnedCardIndex(int increment) throws SQLException {
+    public void updateOwnedCardIndex(int increment) throws SQLException {
         statement = connection.prepareStatement("UPDATE player SET ownedCardIndex = ownedCardIndex + ? WHERE id = ?");
         statement.setInt(1, increment);
         statement.setInt(2, dataBase.getCurrentPlayer().getID());
         statement.executeUpdate();
-        return "Success";
+        Player currentPlayer = dataBase.getCurrentPlayer();
+        for (int i = currentPlayer.getOwnedCards().size();
+             i < currentPlayer.getOwnedCards().size() + increment; i++) {
+            currentPlayer.getOwnedCards().add(dataBase.getAllPlantCards().get(i));
+        }
     }
 
     public ArrayList<String[]> showScoreBoard() throws SQLException {

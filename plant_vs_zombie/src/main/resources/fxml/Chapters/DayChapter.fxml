@@ -4,7 +4,6 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
 <AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Chapters.DayChapterController">
    <children>
       <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
@@ -12,7 +11,7 @@
             <Image url="@../../menu/chapters%20and%20levels/chapters/chapters1.day.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="119.0" fitWidth="99.0" layoutX="46.0" layoutY="736.0" opacity="0.0" pickOnBounds="true">
+      <ImageView fx:id="backImage" fitHeight="119.0" fitWidth="99.0" layoutX="46.0" layoutY="736.0" opacity="0.0" pickOnBounds="true">
          <image>
             <Image url="@../../menu/chapters%20and%20levels/chapters/back%20button%20.%20chapters1.day.png" />
          </image>

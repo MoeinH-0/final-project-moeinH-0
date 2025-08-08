@@ -2,6 +2,7 @@ package Model.Zombie;
 
 import Controller.Other.ImageController;
 import Controller.Zombie.NewspaperZombieController;
+import Model.Image.Zombie.NewspaperZombieImages;
 import javafx.scene.image.Image;
 
 public class NewspaperZombie extends Zombie {
@@ -25,31 +26,31 @@ public class NewspaperZombie extends Zombie {
         addZombieToController();
 
         dieImage =
-                ImageController.getImage("/zombie/Newspaper Zombie/Die.gif");
+                NewspaperZombieImages.getInstance().getDieImage();
 
         headImage =
-                ImageController.getImage("/zombie/Newspaper Zombie/Head.gif");
+                NewspaperZombieImages.getInstance().getHeadImage();
 
         headAttack0Image =
-                ImageController.getImage("/zombie/Newspaper Zombie/HeadAttack0.gif");
+                NewspaperZombieImages.getInstance().getHeadAttack0Image();
 
         headAttack1Image =
-                ImageController.getImage("/zombie/Newspaper Zombie/HeadAttack1.gif");
+                NewspaperZombieImages.getInstance().getHeadAttack1Image();
 
         headWalk0Image =
-                ImageController.getImage("/zombie/Newspaper Zombie/HeadWalk0.gif");
+                NewspaperZombieImages.getInstance().getHeadWalk0Image();
 
         headWalk1Image =
-                ImageController.getImage("/zombie/Newspaper Zombie/HeadWalk1.gif");
+                NewspaperZombieImages.getInstance().getHeadWalk1Image();
 
         lostHeadAttackImage =
-                ImageController.getImage("/zombie/Newspaper Zombie/LostHeadAttack0.gif");
+                NewspaperZombieImages.getInstance().getLostHeadAttackImage();
 
         lostHeadWalkImage =
-                ImageController.getImage("/zombie/Newspaper Zombie/LostHeadWalk0.gif");
+                NewspaperZombieImages.getInstance().getLostHeadWalkImage();
 
         lostNewspaperImage =
-                ImageController.getImage("/zombie/Newspaper Zombie/LostNewspaper.gif");
+                NewspaperZombieImages.getInstance().getLostNewspaperImage();
     }
 
     @Override

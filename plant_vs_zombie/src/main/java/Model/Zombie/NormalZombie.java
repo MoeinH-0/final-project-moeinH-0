@@ -2,6 +2,7 @@ package Model.Zombie;
 
 import Controller.Other.ImageController;
 import Controller.Zombie.NormalZombieController;
+import Model.Image.Zombie.NormalZombieImages;
 import javafx.scene.image.Image;
 
 public class NormalZombie extends Zombie {
@@ -20,25 +21,25 @@ public class NormalZombie extends Zombie {
         addZombieToController();
 
         zombieImage =
-                ImageController.getImage("/zombie/normal Zombie/Zombie.gif");
+                NormalZombieImages.getInstance().getZombieImage();
 
         zombie2Image =
-                ImageController.getImage("/zombie/normal Zombie/Zombie2.gif");
+                NormalZombieImages.getInstance().getZombie2Image();
 
         attackImage =
-                ImageController.getImage("/zombie/normal Zombie/ZombieAttack.gif");
+                NormalZombieImages.getInstance().getAttackImage();
 
         dieImage =
-                ImageController.getImage("/zombie/normal Zombie/ZombieDie.gif");
+                NormalZombieImages.getInstance().getDieImage();
 
         headImage =
-                ImageController.getImage("/zombie/normal Zombie/ZombieHead.gif");
+                NormalZombieImages.getInstance().getHeadImage();
 
         lostHeadImage =
-                ImageController.getImage("/zombie/normal Zombie/ZombieLostHead.gif");
+                NormalZombieImages.getInstance().getLostHeadImage();
 
         lostHeadAttackImage =
-                ImageController.getImage("/zombie/normal Zombie/ZombieLostHeadAttack.gif");
+                NormalZombieImages.getInstance().getLostHeadAttackImage();
     }
 
     public NormalZombie(int row, double spawnTime) {

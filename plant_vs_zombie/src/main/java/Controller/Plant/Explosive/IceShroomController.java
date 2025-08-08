@@ -22,6 +22,14 @@ public class IceShroomController extends PlantController {
     @Override
     public void activePlant() {
         setImagView();
+
+
+        if (gameController.getCurrentLevel().
+                getChapterNumber() == 1){
+            plantImageView.setImage(plant.getSleepImage());
+            return;
+        }
+
         getZombies();
         new Thread(() -> {
             try {

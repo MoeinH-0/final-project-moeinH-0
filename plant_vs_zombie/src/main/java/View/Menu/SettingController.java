@@ -1,6 +1,7 @@
 package View.Menu;
 
 import Controller.Account.PlayerController;
+import Controller.Sound.SoundController;
 import Main.Main;
 import Model.Database.DataBase;
 import javafx.application.Platform;
@@ -125,8 +126,17 @@ public class SettingController {
 
     @FXML
     void muteMouseClicked(MouseEvent event) {
-        muteImag.setCursor(Cursor.DEFAULT);
-        muteImag.setOpacity(1.0);
+        SoundController soundController =
+                SoundController.getInstance();
+        if (soundController.isMusicPlaying()){
+            muteImag.setCursor(Cursor.DEFAULT);
+            muteImag.setOpacity(1.0);
+            soundController.pause();
+        }else {
+            muteImag.setCursor(Cursor.DEFAULT);
+            muteImag.setOpacity(0.0);
+            soundController.play();
+        }
     }
 
     @FXML

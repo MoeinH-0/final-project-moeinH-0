@@ -15,31 +15,20 @@ public abstract class Level {
     protected final int levelNumber;
     protected final double finalWaveSpawnTime;
     protected final ArrayList<Double> waveSpawnTimes;
-    protected ArrayList<FinalWaveZombie> finalWaveZombies;
     protected ArrayList<Zombie> zombies;
-    protected final ArrayList<PlantCard> openedPlantCards;
 
-    protected Level(int chapterNumber, int levelNumber,
-                    double finalWaveSpawnTime, ArrayList<PlantCard> openedPlantCards) {
+    protected Level(int chapterNumber, int levelNumber, double finalWaveSpawnTime) {
         this.chapterNumber = chapterNumber;
         this.levelNumber = levelNumber;
         this.finalWaveSpawnTime = finalWaveSpawnTime;
         this.waveSpawnTimes = new ArrayList<>();
-        this.finalWaveZombies = new ArrayList<>();
         this.zombies = new ArrayList<>();
-        this.openedPlantCards = openedPlantCards;
-        initMapInfo();
-        initMapImageView();
-        initFinalWaveZombies();
         initWaveSpawnTimes();
-        initZombies();
     }
 
     protected abstract void initMapInfo();
 
     protected abstract void initMapImageView();
-
-    protected abstract void initFinalWaveZombies();
 
     protected abstract void initWaveSpawnTimes();
 
@@ -76,12 +65,4 @@ public abstract class Level {
         return waveSpawnTimes;
     }
 
-    public ArrayList<FinalWaveZombie> getFinalWaveZombies() {
-        initFinalWaveZombies();
-        return finalWaveZombies;
-    }
-
-    public ArrayList<PlantCard> getOpenedPlantCards() {
-        return openedPlantCards;
-    }
 }
