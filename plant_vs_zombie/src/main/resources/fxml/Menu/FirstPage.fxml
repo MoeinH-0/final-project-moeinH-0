@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.FirstPageController">
+   <children>
+      <ImageView fitHeight="870.0" fitWidth="1540.0" onMouseClicked="#mouseClick" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/ChatGPT%20Image%20Jun%2028,%202025,%2011_39_01%20PM.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

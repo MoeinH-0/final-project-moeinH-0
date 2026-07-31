@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="anchorPane" prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Map.MapViewController">
+   <children>
+      <ImageView fx:id="backGround" fitHeight="870.0" fitWidth="1540.0">
+         <image>
+            <Image url="@../../map/day/Background_0.jpg" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="openedDoorImage" fitHeight="293.0" fitWidth="107.0" layoutX="142.0" layoutY="329.0" pickOnBounds="true" visible="false">
+         <image>
+            <Image url="@../../map/day/grassday_gameover_interior_overlay.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cardBarImage" fitHeight="127.0" fitWidth="783.0" layoutX="34.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../map/common/bar5.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="sunAmount" alignment="CENTER" layoutX="51.0" layoutY="87.0" prefHeight="39.0" prefWidth="82.0" style="-fx-font-size: 20;" text="50">
+         <font>
+            <Font name="Arial" size="11.0" />
+         </font>
+      </Label>
+      <HBox fx:id="cardBar" layoutX="160.0" layoutY="11.0" prefHeight="106.0" prefWidth="638.0" spacing="13.5">
+         <padding>
+            <Insets top="4.0" />
+         </padding>
+      </HBox>
+   </children>
+</AnchorPane>

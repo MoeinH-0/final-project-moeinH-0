@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Chapters.NightChapterController">
+    <children>
+        <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/chapters/chapters1.day.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="backImage" fitHeight="119.0" fitWidth="99.0" layoutX="46.0" layoutY="736.0" opacity="0.0" pickOnBounds="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/chapters/back%20button%20.%20chapters1.day.png" />
+            </image>
+        </ImageView>
+        <ImageView fitHeight="250.0" fitWidth="250.0" layoutX="400.0" layoutY="124.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%201.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="level1Image" fitHeight="250.0" fitWidth="250.0" layoutX="401.0" layoutY="125.0" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%201%20.%202.png" />
+            </image>
+        </ImageView>
+        <ImageView fitHeight="250.0" fitWidth="250.0" layoutX="680.0" layoutY="124.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%202%20.%203.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="level2UnlockImage" fitHeight="250.0" fitWidth="250.0" layoutX="683.0" layoutY="124.0" pickOnBounds="true" preserveRatio="true" visible="false">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%202.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="level2Image" fitHeight="257.0" fitWidth="191.0" layoutX="683.0" layoutY="124.0" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%202%20.%202.png" />
+            </image>
+        </ImageView>
+        <ImageView fitHeight="250.0" fitWidth="250.0" layoutX="970.0" layoutY="124.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%203%20.%203.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="level3UnlockImage" fitHeight="250.0" fitWidth="250.0" layoutX="970.0" layoutY="124.0" pickOnBounds="true" preserveRatio="true" visible="false">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%203.png" />
+            </image>
+        </ImageView>
+        <ImageView fx:id="level3Image" fitHeight="250.0" fitWidth="250.0" layoutX="968.0" layoutY="124.0" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/levels/level%203%20.%202.png" />
+            </image>
+        </ImageView>
+        <ImageView fitHeight="172.0" fitWidth="158.0" layoutX="544.0" layoutY="561.0" pickOnBounds="true">
+            <image>
+                <Image url="@../../menu/chapters%20and%20levels/chapters/night%20rock1.png" />
+            </image>
+        </ImageView>
+      <ImageView fx:id="normalDayImage" fitHeight="251.0" fitWidth="177.0" layoutX="376.0" layoutY="564.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/chapters%20and%20levels/chapters/day%20rock.png" />
+         </image>
+      </ImageView>
+    </children>
+</AnchorPane>

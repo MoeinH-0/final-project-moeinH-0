@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="870.0" prefWidth="1540.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.Menu.SettingController">
+   <children>
+      <ImageView fitHeight="870.0" fitWidth="1540.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/game%20menu/game%20menu01.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="824.0" fitWidth="698.0" layoutX="34.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/option%20menu/options_menuback1%20-Recovered.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="usernameField" layoutX="325.0" layoutY="253.0" prefHeight="26.0" prefWidth="261.0" />
+      <TextField fx:id="emailField" layoutX="301.0" layoutY="362.0" prefHeight="26.0" prefWidth="286.0" />
+      <TextField fx:id="passwordField" layoutX="373.0" layoutY="474.0" prefHeight="26.0" prefWidth="211.0" />
+      <ImageView fx:id="passwordChangeImage" fitHeight="54.0" fitWidth="125.0" layoutX="488.0" layoutY="508.0" onMouseClicked="#passwordChangeMouseClicked" onMouseEntered="#passwordChangeMouseEntered" onMouseExited="#passwordChangeMoseExited" opacity="0.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/option%20menu/change%20button1.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="usernameChangeImage" fitHeight="54.0" fitWidth="125.0" layoutX="488.0" layoutY="277.0" onMouseClicked="#usernameChangeMouseClicked" onMouseEntered="#usernameChangeMouseEntered" onMouseExited="#usernameChangeMoseExited" opacity="0.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/option%20menu/change%20button1.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="emailChangeImage" fitHeight="54.0" fitWidth="125.0" layoutX="488.0" layoutY="392.0" onMouseClicked="#emailChangeMouseClicked" onMouseEntered="#emailChangeMouseEntered" onMouseExited="#emailChangeMoseExited" opacity="0.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../menu/option%20menu/change%20button1.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="backImage" fitHeight="81.0" fitWidth="98.0" layoutX="538.0" layoutY="702.0" onMouseClicked="#backMouseClicked" onMouseEntered="#backMouseEntered" onMouseExited="#backMoseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/option%20menu/back%20button1.option.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="muteImag" fitHeight="67.0" fitWidth="62.0" layoutX="211.0" layoutY="541.0" onMouseClicked="#muteMouseClicked" onMouseEntered="#muteMouseEntered" onMouseExited="#muteMoseExited" opacity="0.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../menu/option%20menu/options_backg1%20-Recovered.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>
