@@ -1,56 +1,31 @@
+# Plants vs. Zombies (JavaFX Clone) 🌻🧟
 
-<div dir='rtl' align="center">
+A faithful and fully functional desktop clone of the classic **Plants vs. Zombies** game, built entirely in **Java 23** and **JavaFX**. This project strictly utilizes the **Model-View-Controller (MVC)** architecture to manage the high complexity of simultaneous game events, animations, and entity interactions without over-engineering the logic.
 
+## 🎮 Game Engine & Core Mechanics
 
- ## به نام پروردگار هدایت کننده به راه راست
+The game loop and logic are completely separated from the UI logic, handling real-time interactions flawlessly:
+*   **Grid & Board Logic:** The lawn is managed via a 5x9 matrix structure through `MapController` and `GameController`, accurately tracking cell occupancy and plant placement.
+*   **Collision Engine:** A dedicated mathematical engine (`Distance.java`) continuously calculates exact distances between moving projectiles (like peas) and approaching zombies to trigger health deductions and animations in real-time.
+*   **Wave & Spawn System:** Managed by controllers like `FinalWaveZombieController`, the game seamlessly transitions between regular zombie spawns and massive final waves based on timed intervals.
 
-  دانشگاه اصفهان
+## 🌱 Plant Hierarchy & Card System
 
-  برنامه نویسی پیشرفته – دکتر رمضانی 
+Plants are heavily categorized utilizing OOP principles, with a global `PlantCard` system managing sun costs and cooldowns:
+*   **Attackers:** `Peashooter`, `Repeater`, `SnowPea`, `FumeShroom`, `PuffShroom`, `ScaredyShroom` (handles projectile firing logic).
+*   **Defensive:** `WallNut` (high health blockers).
+*   **Explosives:** `CherryBomb`, `DoomShroom`, `IceShroom` (instant area-of-effect damage/status alterations).
+*   **Sun Producers:** `Sunflower`, `SunShroom` (automated recurring sun generation via `SunProducer` tasks).
 
-  بهار ۰۳-۰۴
+## 🧟 Zombie AI & Day/Night Maps
 
- ## پروژه گیم - Plants vs. Zombies
+The game environment dynamically impacts gameplay, fully replicating the original experience:
+*   **Map Variations:** Features both `DayMap` and `NightMap` (3 levels each), fundamentally altering mechanics (e.g., natural sun generation vs. relying entirely on mushrooms).
+*   **Diverse Zombies:** Implements various zombie behaviors and health states including `NormalZombie`, `ConeHeadZombie`, `ScreenDoorZombie`, `FlagZombie`, and the speed-altering `NewspaperZombie`.
 
+## 👤 User Accounts & Persistence
 
-
-
-  <img src="https://img.utdstc.com/screen/711/946/7119464d0906b86e5d4f9cd51784f3f4628425a83f72ad9e33962b35ca531be4:600"  width="500"/>
-
- ### طراحان پروژه : امیرعلی گلی – زهرا مرتضوی - نگار فریدونی - دریا ظهری - پریناز محرابی - مسیح روغنی 
-</div>
--
-<div dir='rtl' align="justify">
-
-
-## معرفی پروژه
-در این پروژه قصد داریم بازی‌ای مشابه Plants vs. Zombies طراحی و پیاده‌سازی کنیم.  این بازی در سبک استراتژیک و دفاع از قلعه (Tower Defense) قرار می‌گیرد. در این نوع بازی‌ها، بازیکن با استفاده از منابع محدود، باید واحدهای دفاعی خود را بچیند تا از نفوذ دشمن به منطقه محافظت‌شده جلوگیری کند.
-در نسخه‌ای که ما طراحی می‌کنیم، بازیکن با استفاده از گیاهان مختلف که هر کدام ویژگی‌ها و قدرت‌های مخصوص به خود را دارند، تلاش می‌کند جلوی هجوم زامبی‌ها را بگیرد. زامبی‌ها از سمت راست صفحه وارد می‌شوند و بازیکن باید با مدیریت آفتاب‌ها و انتخاب به‌موقع گیاهان مناسب، از رسیدن آن‌ها به خانه جلوگیری کند.
-هدف نهایی بازی، دفاع موفق از خانه در برابر موج‌های پی‌در‌پی زامبی‌ها با کمترین خسارت ممکن است. بازی دارای دو حالت اصلی شب و روز است که در هر حالت مراحل مختلفی وجود دارد که بازیکن را به چالش می‌کشند.
-
-
-
-
-## تاریخ تحویل و نکات قابل توجه
-تاریخ تحویل این پروژه، ۱۹ تیر ۱۴۰۴ می باشد.
-پروژه خود را با در نظر گرفتن موارد زیر پیاده‌سازی کنید. رعایت نکردن آنها باعث از دست رفتن بخش زیادی از نمره شما می‌شود:
-
-1.  اصول شی گرایی و کلین کد را رعایت کنید.
-2. از معماری MVC بهره بگیرید. تشخیص و پکیج بندی درست به عهده خودتان است.
-3. برای پیاده سازی GUI این پروژه تنها مجاز به استفاده از JavaFX هستید.
-4. پروژه شما باید به صورت چند نخی پیاده شده باشد. 
-5. بستر پیاده سازی پروژه گیت هاب میباشد. (کامیت‌های درست در بازه‌های کوتاه)
-6. موارد امتیازی برای یادگیری بیشتر دانشجویان علاقمند و همچنین نمره ای اضافه بر نمرۀ کل
-قرار داده شده اند. طبیعتاً پیاده سازی این موارد اجباری نیست امّا در صورت پیاده سازی، تسلط کافی برای ارائه داشته باشید.
-7. هرگونه شباهت غیرمعمول بین پروژه های ارسالی ، منجر به صفر شدن نمره تقلب‌کنندگان خواهد شد.
-
-نحوه پیاده سازی مواردی که صریحا در مستند پروژه ذکر نشده است ، به عهده و خلاقیت خودتان خواهد بود . هرگونه راه حل قابل اجرا در صورت کارکرد درست و عدم تناقض با موارد خواسته شده در داک، نمره کامل را خواهد گرفت .
-
-
-
-
-**نکته: لطفاً قبل از شروع کد زدن، مستند پروژه را تا انتها مطالعه فرمایید!** 
-
-
-
-</div>
+Beyond the core gameplay, the project includes a complete user management system:
+*   **Authentication:** Dedicated `SignupController` and `LoginController` for player access.
+*   **Database & Leaderboard:** Utilizes `DataBase.java` to persist player data (Score, Accounts) and dynamically renders a global scoreboard via `ScoreboardController`.
+*   **Audio Management:** Non-blocking background music and SFX are handled by the `SoundController` to prevent UI freezing during gameplay.
